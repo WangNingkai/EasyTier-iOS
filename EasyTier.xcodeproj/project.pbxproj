@@ -15,7 +15,7 @@
 		055836392F04D26700139811 /* EasyTierNetworkExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0558362E2F04D26600139811 /* EasyTierNetworkExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		059A7D6A2F9C966E001778FC /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 059A7D692F9C966E001778FC /* SystemConfiguration.framework */; };
 		05B61F5C2F05056D00646DDC /* libeasytier_ios.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 05B61F5B2F05056D00646DDC /* libeasytier_ios.a */; };
-		05B6235C2F08098100646DDC /* TOMLKit in Frameworks */ = {isa = PBXBuildFile; productRef = 05B6235B2F08098100646DDC /* TOMLKit */; };
+		05B6235C2F08098100646DDC /* TOML in Frameworks */ = {isa = PBXBuildFile; productRef = 05B6235B2F08098100646DDC /* TOML */; };
 		05CF11DA2F1A589D00E6EDF1 /* libEasyTierShared.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 0526D8422F17D98E00968CE2 /* libEasyTierShared.a */; };
 		060000012F00000000000001 /* libEasyTierShared.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 0526D8422F17D98E00968CE2 /* libEasyTierShared.a */; };
 		060000022F00000000000002 /* NetworkExtension.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 055836302F04D26700139811 /* NetworkExtension.framework */; };
@@ -186,7 +186,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				0526D84A2F17D9AA00968CE2 /* libEasyTierShared.a in Frameworks */,
-				05B6235C2F08098100646DDC /* TOMLKit in Frameworks */,
+				05B6235C2F08098100646DDC /* TOML in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -321,7 +321,7 @@
 			);
 			name = EasyTier;
 			packageProductDependencies = (
-				05B6235B2F08098100646DDC /* TOMLKit */,
+				05B6235B2F08098100646DDC /* TOML */,
 			);
 			productName = EasyTier;
 			productReference = 051C6A0B2F03AB0000AF29B1 /* EasyTier.app */;
@@ -458,7 +458,7 @@
 			mainGroup = 051C6A022F03AB0000AF29B1;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				05B6235A2F08098100646DDC /* XCRemoteSwiftPackageReference "TOMLKit" */,
+				05B6235A2F08098100646DDC /* XCRemoteSwiftPackageReference "swift-toml" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 051C6A0C2F03AB0000AF29B1 /* Products */;
@@ -1427,21 +1427,21 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		05B6235A2F08098100646DDC /* XCRemoteSwiftPackageReference "TOMLKit" */ = {
+		05B6235A2F08098100646DDC /* XCRemoteSwiftPackageReference "swift-toml" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/LebJe/TOMLKit.git";
+			repositoryURL = "https://github.com/mattt/swift-toml.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 0.6.0;
+				minimumVersion = 2.3.1;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		05B6235B2F08098100646DDC /* TOMLKit */ = {
+		05B6235B2F08098100646DDC /* TOML */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 05B6235A2F08098100646DDC /* XCRemoteSwiftPackageReference "TOMLKit" */;
-			productName = TOMLKit;
+			package = 05B6235A2F08098100646DDC /* XCRemoteSwiftPackageReference "swift-toml" */;
+			productName = TOML;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

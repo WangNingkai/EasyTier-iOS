@@ -1,13 +1,13 @@
 {
-  "originHash" : "8f2f8ef7ac50b7c382216679a43e5bfc5abb1807b8f494d80a1336c37fac2efa",
+  "originHash" : "035b9c99416dc49b9efce5f56966e013a099d03dc1b633ed773688396d680b2f",
   "pins" : [
     {
-      "identity" : "tomlkit",
+      "identity" : "swift-toml",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/LebJe/TOMLKit.git",
+      "location" : "https://github.com/mattt/swift-toml.git",
       "state" : {
-        "revision" : "ec6198d37d495efc6acd4dffbd262cdca7ff9b3f",
-        "version" : "0.6.0"
+        "revision" : "106f2af6c9a1d045c3109afdcbda7a860e8697a1",
+        "version" : "2.3.1"
       }
     }
   ],

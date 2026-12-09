@@ -1,7 +1,7 @@
 import Foundation
 import SwiftUI
 import os
-import TOMLKit
+import TOML
 import EasyTierShared
 import Combine
 import UniformTypeIdentifiers
@@ -180,7 +180,6 @@ extension Notification.Name {
 enum ProfileStoreError: LocalizedError {
     case conflict(URL)
     case conflictResolutionFailed
-    case encodingProducedNoString
     case iCloudUnavailable
     case migrationDestinationConflict(URL)
     case profileAlreadyExists(URL)
@@ -191,8 +190,6 @@ enum ProfileStoreError: LocalizedError {
             return "iCloud conflict detected: \(url.lastPathComponent)"
         case .conflictResolutionFailed:
             return "Failed to resolve iCloud conflict."
-        case .encodingProducedNoString:
-            return "Failed to encode the profile as TOML."
         case .iCloudUnavailable:
             return "iCloud Drive is unavailable. Check that you are signed in to iCloud and iCloud Drive is enabled."
         case .migrationDestinationConflict(let url):
@@ -266,10 +263,9 @@ struct ProfileDocument: FileDocument {
         var profile = profile
         try profile.prepareForUse()
         let config = profile.toConfig()
-        guard let encoded = try TOMLEncoder().encode(config).string else {
-            throw ProfileStoreError.encodingProducedNoString
-        }
-        return Data(encoded.utf8)
+        let encoder = TOMLEncoder()
+        encoder.outputFormatting = .sortedKeys
+        return try encoder.encode(config)
     }
 }
 
@@ -513,10 +509,9 @@ enum ProfileStore {
         var profile = profile
         try profile.prepareForUse()
         let config = profile.toConfig()
-        guard let encoded = try TOMLEncoder().encode(config).string else {
-            throw ProfileStoreError.encodingProducedNoString
-        }
-        let data = Data(encoded.utf8)
+        let encoder = TOMLEncoder()
+        encoder.outputFormatting = .sortedKeys
+        let data = try encoder.encode(config)
         try coordinatedCreate(data, at: fileURL)
     }
 

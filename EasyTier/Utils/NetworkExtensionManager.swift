@@ -10,7 +10,7 @@ import SystemConfiguration
 #endif
 
 import EasyTierShared
-import TOMLKit
+import TOML
 
 protocol NetworkExtensionManagerProtocol: ObservableObject {
     var status: NEVPNStatus { get }
@@ -204,7 +204,9 @@ class NetworkExtensionManager: NetworkExtensionManagerProtocol {
 
         let encoded: String
         do {
-            encoded = try TOMLEncoder().encode(config).string ?? ""
+            let encoder = TOMLEncoder()
+            encoder.outputFormatting = .sortedKeys
+            encoded = try encoder.encodeToString(config)
         } catch {
             Self.logger.error("generateOptions() generate config failed: \(String(describing: error))")
             throw error
@@ -249,7 +251,7 @@ class NetworkExtensionManager: NetworkExtensionManagerProtocol {
             try? JSONDecoder().decode(EasyTierOptions.self, from: $0)
         }
         if let configData = try? JSONEncoder().encode(options) {
-            logger.debug("save options: \(configData.string ?? "nil")")
+            logger.debug("save options: \(String(data: configData, encoding: .utf8) ?? "nil")")
             defaults?.set(configData, forKey: "VPNConfig")
             defaults?.synchronize()
             if previousOptions?.mode != options.mode || previousOptions?.ipv4 != options.ipv4 {

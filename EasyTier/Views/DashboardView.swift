@@ -2,7 +2,7 @@ import SwiftUI
 import Combine
 import NetworkExtension
 import os
-import TOMLKit
+import TOML
 import UniformTypeIdentifiers
 import EasyTierShared
 #if os(iOS)
@@ -798,9 +798,9 @@ struct DashboardView<Manager: NetworkExtensionManagerProtocol>: View {
                 try currentProfile.prepareForUse()
                 selectedSession.session?.document.profile = currentProfile
                 let config = currentProfile.toConfig()
-                guard let encoded = try TOMLEncoder().encode(config).string else {
-                    throw ProfileStoreError.encodingProducedNoString
-                }
+                let encoder = TOMLEncoder()
+                encoder.outputFormatting = .sortedKeys
+                let encoded = try encoder.encodeToString(config)
                 editDraft = ProfileTextDraft(text: encoded)
             } catch {
                 dashboardLogger.error("edit load failed: \(error)")
