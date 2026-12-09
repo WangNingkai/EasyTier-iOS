@@ -908,13 +908,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Set packets per second to 0 to disable rate limiting. Burst packets is the token bucket capacity."
+            "value" : "Packets per Second: Set to 0 to disable rate limiting.\nBurst Packets: Token bucket capacity."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "每秒包数为 0 时不限制；突发包数是令牌桶容量。"
+            "value" : "每秒包数：设为 0 时不限制。\n突发包数：令牌桶容量。"
           }
         }
       }
@@ -1928,6 +1928,54 @@
         }
       }
     },
+    "config_migration.vpn_portal_obsolete.detail" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Removed obsolete client_cidr from VPN Portal config."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已从 VPN 门户配置中移除废弃的 client_cidr 字段。"
+          }
+        }
+      }
+    },
+    "config_migration.vpn_portal_obsolete.detail_with_cidr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Removed obsolete client_cidr (%@) from VPN Portal config."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已从 VPN 门户配置中移除废弃的 client_cidr（%@）字段。"
+          }
+        }
+      }
+    },
+    "config_migration.vpn_portal_obsolete.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obsolete VPN Portal Field Removed"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已移除废弃的 VPN 门户字段"
+          }
+        }
+      }
+    },
     "config_migration.vpn_portal.detail" : {
       "localizations" : {
         "en" : {
@@ -2004,54 +2052,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "VPN 门户设备需要重新配置"
-          }
-        }
-      }
-    },
-    "config_migration.vpn_portal_obsolete.detail" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Removed obsolete client_cidr from VPN Portal config."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已从 VPN 门户配置中移除废弃的 client_cidr 字段。"
-          }
-        }
-      }
-    },
-    "config_migration.vpn_portal_obsolete.detail_with_cidr" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Removed obsolete client_cidr (%@) from VPN Portal config."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已从 VPN 门户配置中移除废弃的 client_cidr（%@）字段。"
-          }
-        }
-      }
-    },
-    "config_migration.vpn_portal_obsolete.title" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obsolete VPN Portal Field Removed"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已移除废弃的 VPN 门户字段"
           }
         }
       }
@@ -2176,13 +2176,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Preview"
+            "value" : "Pre-release"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "预览版"
+            "value" : "预发布版"
           }
         }
       }
@@ -2407,54 +2407,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "DHCP"
-          }
-        }
-      }
-    },
-    "dhcp_cidr" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DHCP Subnet CIDR"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DHCP 网段 CIDR"
-          }
-        }
-      }
-    },
-    "dhcpv6" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DHCPv6"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DHCPv6"
-          }
-        }
-      }
-    },
-    "dhcpv6_cidr" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DHCPv6 Subnet CIDR"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DHCPv6 网段 CIDR"
           }
         }
       }
@@ -3478,38 +3430,6 @@
         }
       }
     },
-    "example.dhcp_cidr" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "192.168.100.0/24"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "192.168.100.0/24"
-          }
-        }
-      }
-    },
-    "example.dhcpv6_cidr" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "fd12::/64"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "fd12::/64"
-          }
-        }
-      }
-    },
     "example.instance_recv_bps_limit" : {
       "localizations" : {
         "en" : {
@@ -4069,13 +3989,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Limit the total receive bandwidth for the whole instance. Unit: bytes per second. Leave blank for no limit."
+            "value" : "Instance Receive Limit: Limit the total receive bandwidth for the whole instance. Unit: bytes per second. Leave blank for no limit."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "限制当前实例整体入站流量的总接收速率，单位为字节每秒。留空表示不限速。"
+            "value" : "实例接收限速：限制当前实例整体入站流量的总接收速率，单位为字节每秒。留空表示不限速。"
           }
         }
       }
@@ -4565,13 +4485,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Set Log Size Limit to 0 for unlimited core logs; otherwise, older logs are automatically trimmed when the limit is exceeded. The logs exported here are from the running Network Extension and should be distinguished from the core logs exported in the Logs tab."
+            "value" : "Log Size Limit: Set to 0 for unlimited core logs; otherwise, older logs are automatically trimmed when the limit is exceeded.\nExport Network Extension Logs: Exports logs from the running Network Extension, separate from the core logs exported in the Logs tab."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "将日志大小限制设为 0 表示不限制核心日志大小；否则超出限制时会自动滚动删除旧日志。此处导出的日志为 Network Extension 的完整日志，仅能在运行时导出，应与“日志”标签页中导出的核心日志加以区分。"
+            "value" : "日志大小限制：设为 0 表示不限制核心日志大小；否则超出限制时会自动滚动删除旧日志。\n导出 Network Extension 日志：导出运行中 Network Extension 的完整日志，仅能在运行时导出，应与“日志”标签页中导出的核心日志加以区分。"
           }
         }
       }
@@ -4968,13 +4888,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MTU of TUN device, default is 1380 when not encrypted, 1360 when encrypted."
+            "value" : "MTU: TUN device MTU, default is 1380 when not encrypted, 1360 when encrypted."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "TUN 设备的 MTU，默认非加密时为 1380，加密时为 1360。"
+            "value" : "MTU：TUN 设备的最大传输单元，默认非加密时为 1380，加密时为 1360。"
           }
         }
       }
@@ -5119,6 +5039,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "密码"
+          }
+        }
+      }
+    },
+    "network_security" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Authentication"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鉴权"
           }
         }
       }
@@ -6475,13 +6411,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Noise-encrypted handshake between nodes; peers must support secure mode"
+            "value" : "Secure Mode: Noise-encrypted handshake between nodes; peers must support secure mode"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "节点间使用 Noise 加密握手与身份认证；对端节点需支持安全模式"
+            "value" : "安全模式：节点间使用 Noise 加密握手与身份认证；对端节点需支持安全模式"
           }
         }
       }
@@ -6713,11 +6649,8 @@
         }
       }
     },
-    "tcp://et-web.console.easytier.net:22020/your_token" : {
-
-    },
     "tcp://localhost:22020/your_token" : {
-
+      "shouldTranslate" : false
     },
     "tld_dns_zone" : {
       "localizations" : {
@@ -6934,7 +6867,7 @@
       }
     },
     "URL" : {
-
+      "shouldTranslate" : false
     },
     "use_credential" : {
       "localizations" : {
@@ -7156,22 +7089,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "添加设备"
-          }
-        }
-      }
-    },
-    "vpn_portal_advanced" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Advanced Settings"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "高级设置"
           }
         }
       }
@@ -7712,13 +7629,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Require encryption for the Web management connection. Connection is unavailable if the server does not support encryption. When off, encryption is still preferred when available."
+            "value" : "Secure Mode: Require encryption for the Web management connection. Connection is unavailable if the server does not support encryption. When off, encryption is still preferred when available."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "启用后，Web 管理连接必须加密；服务器不支持时将无法连接。关闭时仍会优先使用加密连接。"
+            "value" : "安全模式：启用后，Web 管理连接必须加密；服务器不支持时将无法连接。关闭时仍会优先使用加密连接。"
           }
         }
       }

@@ -32,45 +32,32 @@ struct VPNPortalSettingsSection: View {
             )
 
             if profile.enableVPNPortal {
-                DisclosureGroup("vpn_portal_advanced") {
-                    LabeledContent("vpn_portal_wireguard_listen") {
-                        TextField(
-                            "vpn_portal_wireguard_listen_placeholder",
-                            text: $profile.vpnPortalWireguardListen,
-                            prompt: Text("vpn_portal_wireguard_listen_placeholder")
-                        )
-                        .labelsHidden()
-                        .font(.body.monospaced())
-                        .multilineTextAlignment(.trailing)
-                        .adaptiveNoTextInputAutocapitalization()
-                        .autocorrectionDisabled()
-                    }
+                LabeledContent("vpn_portal_wireguard_listen") {
+                    TextField(
+                        "vpn_portal_wireguard_listen_placeholder",
+                        text: $profile.vpnPortalWireguardListen,
+                        prompt: Text("vpn_portal_wireguard_listen_placeholder")
+                    )
+                    .labelsHidden()
+                    .font(.body.monospaced())
+                    .multilineTextAlignment(.trailing)
+                    .adaptiveNoTextInputAutocapitalization()
+                    .autocorrectionDisabled()
+                }
 
-                    LabeledContent("vpn_portal_wireguard_private_key") {
-                        HStack(spacing: 8) {
-                            TextField(
-                                "vpn_portal_wireguard_private_key_placeholder",
-                                text: $profile.vpnPortalWireguardPrivateKey,
-                                prompt: Text("vpn_portal_wireguard_private_key_placeholder"),
-                                axis: .vertical
-                            )
-                            .labelsHidden()
-                            .font(.body.monospaced())
-                            .multilineTextAlignment(.trailing)
-                            .adaptiveNoTextInputAutocapitalization()
-                            .autocorrectionDisabled()
-
-                            Button {
-                                profile.vpnPortalWireguardPrivateKey = NetworkProfile.generateCurve25519PrivateKey()
-                            } label: {
-                                Image(systemName: "arrow.clockwise")
-                            }
-                            .help("vpn_portal_regenerate_key")
-#if os(macOS)
-                            .buttonStyle(.borderless)
-#endif
-                        }
+                MultilineFieldRow(
+                    "vpn_portal_wireguard_private_key",
+                    placeholder: "vpn_portal_wireguard_private_key_placeholder",
+                    text: $profile.vpnPortalWireguardPrivateKey
+                ) {
+                    Button {
+                        profile.vpnPortalWireguardPrivateKey = NetworkProfile.generateCurve25519PrivateKey()
+                    } label: {
+                        Image(systemName: "arrow.clockwise")
                     }
+                    .help("vpn_portal_regenerate_key")
+                    .accessibilityLabel("vpn_portal_regenerate_key")
+                    .buttonStyle(.borderless)
                 }
 
                 if profile.vpnPortalClients.isEmpty {

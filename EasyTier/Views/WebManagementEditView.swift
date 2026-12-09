@@ -19,18 +19,11 @@ struct WebManagementEditView: View {
     var body: some View {
         Form {
             Section {
-                LabeledContent("web_management.server.placeholder") {
-                    TextField(
-                        "tcp://et-web.console.easytier.net:22020/your_token",
-                        text: $server,
-                        prompt: Text("tcp://localhost:22020/your_token"),
-                        axis: .vertical
-                    )
-                    .labelsHidden()
-                    .multilineTextAlignment(.trailing)
-                    .adaptiveNoTextInputAutocapitalization()
-                    .autocorrectionDisabled()
-                }
+                MultilineFieldRow(
+                    "web_management.server.placeholder",
+                    placeholder: "tcp://localhost:22020/your_token",
+                    text: $server
+                )
                 LabeledContent("hostname") {
                     TextField(
                         "common_text.default",
@@ -53,6 +46,7 @@ struct WebManagementEditView: View {
                         Image(systemName: "doc.on.doc")
                     }
                     .help("web_management.machine_id.copy")
+                    .buttonStyle(.borderless)
                 } label: {
                     Text(machineID).font(.system(.caption, design: .monospaced))
                         .textSelection(.enabled)
@@ -60,6 +54,8 @@ struct WebManagementEditView: View {
                 Button("web_management.machine_id.reset", role: .destructive) {
                     showResetMachineIDAlert = true
                 }
+                .tint(.red)
+                .buttonStyle(.borderless)
             }
         }
         .formStyle(.grouped)

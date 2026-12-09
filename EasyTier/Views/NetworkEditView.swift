@@ -80,21 +80,6 @@ struct NetworkEditView: View {
         .scrollDismissesKeyboard(.immediately)
     }
 
-    private var credentialValidationError: String? {
-        guard profile.useCredential else { return nil }
-        let trimmed = profile.credentialSecret.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else {
-            return String(localized: "secure_mode_error.missing_credential_secret")
-        }
-        var copy = profile
-        do {
-            try copy.prepareSecureModeKeys(requireCredentialSecret: true)
-            return nil
-        } catch {
-            return error.localizedDescription
-        }
-    }
-
     private var encryptionAlgorithmOptions: [String] {
         var options = NetworkConfig.EncryptionAlgorithmOption.allCases.map(\.rawValue)
         let current = NetworkConfig.EncryptionAlgorithmOption.normalize(profile.encryptionAlgorithm)
@@ -124,20 +109,7 @@ struct NetworkEditView: View {
             Section("virtual_ipv4") {
                 Toggle("dhcp", isOn: $profile.dhcp)
 
-                if profile.dhcp {
-                    LabeledContent("dhcp_cidr") {
-                        TextField(
-                            "common_text.default",
-                            text: $profile.dhcpIPv4CIDR,
-                            prompt: Text("example.dhcp_cidr")
-                        )
-                        .labelsHidden()
-                        .font(.body.monospaced())
-                        .multilineTextAlignment(.trailing)
-                        .adaptiveNoTextInputAutocapitalization()
-                        .autocorrectionDisabled()
-                    }
-                } else {
+                if !profile.dhcp {
                     LabeledContent("address") {
                         IPv4Field(ip: $profile.virtualIPv4.ip, length: $profile.virtualIPv4.length)
                     }
@@ -155,6 +127,18 @@ struct NetworkEditView: View {
                         .multilineTextAlignment(.trailing)
                 }
 
+                LabeledContent("hostname") {
+                    TextField(
+                        "common_text.default",
+                        text: $profile.hostname,
+                        prompt: Text("common_text.default")
+                    )
+                        .labelsHidden()
+                        .multilineTextAlignment(.trailing)
+                }
+            }
+
+            Section {
                 if !profile.useCredential {
                     LabeledContent("network_secret") {
                         SecureField(
@@ -167,6 +151,7 @@ struct NetworkEditView: View {
                     }
 
                     Toggle(
+                        "secure_mode",
                         isOn: Binding(
                             get: { profile.enableSecureMode },
                             set: { enabled in
@@ -176,12 +161,7 @@ struct NetworkEditView: View {
                                 }
                             }
                         )
-                    ) {
-                        Text("secure_mode")
-                        Text("secure_mode_hint")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
+                    )
 
                     Button("use_credential") {
                         withAnimation {
@@ -208,16 +188,6 @@ struct NetworkEditView: View {
                         .autocorrectionDisabled()
                     }
 
-                    if let credentialValidationError {
-                        Label(credentialValidationError, systemImage: "exclamationmark.triangle.fill")
-                            .font(.caption)
-                            .foregroundStyle(.red)
-                    }
-
-                    Text("credential_mode_hint")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-
                     Button("use_network_secret") {
                         withAnimation {
                             profile.exitCredentialMode()
@@ -228,15 +198,13 @@ struct NetworkEditView: View {
                     .tint(.accentColor)
 #endif
                 }
-
-                LabeledContent("hostname") {
-                    TextField(
-                        "common_text.default",
-                        text: $profile.hostname,
-                        prompt: Text("common_text.default")
-                    )
-                        .labelsHidden()
-                        .multilineTextAlignment(.trailing)
+            } header: {
+                Text("network_security")
+            } footer: {
+                if profile.useCredential {
+                    Text("credential_mode_hint")
+                } else {
+                    Text("secure_mode_hint")
                 }
             }
 
@@ -348,44 +316,20 @@ struct NetworkEditView: View {
                     + Text("instance_recv_bps_limit_help")
             }
 
-            Section("virtual_ipv6") {
-                Toggle("dhcpv6", isOn: $profile.dhcpv6)
-                if profile.dhcpv6 {
-                    LabeledContent("dhcpv6_cidr") {
-                        TextField(
-                            "common_text.default",
-                            text: $profile.dhcpIPv6CIDR,
-                            prompt: Text("example.dhcpv6_cidr")
-                        )
-                        .labelsHidden()
-                        .font(.body.monospaced())
-                        .multilineTextAlignment(.trailing)
-                        .adaptiveNoTextInputAutocapitalization()
-                        .autocorrectionDisabled()
-                    }
-                }
-            }
-
             if profile.enableSecureMode {
                 Section {
                     if !profile.useCredential {
-                        LabeledContent("local_private_key") {
-                            TextField(
-                                "common_text.empty",
-                                text: Binding(
-                                    get: { profile.secureModeLocalPrivateKey },
-                                    set: { profile.updateSecureModePrivateKey($0) }
-                                ),
-                                prompt: Text("common_text.empty"),
-                                axis: .vertical
+                        MultilineFieldRow(
+                            "local_private_key",
+                            placeholder: "common_text.empty",
+                            text: Binding(
+                                get: { profile.secureModeLocalPrivateKey },
+                                set: { profile.updateSecureModePrivateKey($0) }
                             )
-                            .labelsHidden()
-                            .font(.body.monospaced())
-                            .adaptiveNoTextInputAutocapitalization()
-                            .autocorrectionDisabled()
-                        }
+                        )
                     }
-                    LabeledContent("local_public_key") {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("local_public_key")
                         Group {
                             if profile.secureModeLocalPublicKey.isEmpty {
                                 Text("common_text.empty")
@@ -396,6 +340,7 @@ struct NetworkEditView: View {
                             }
                         }
                         .font(.body.monospaced())
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
                 } header: {
                     Text("secure_mode")
@@ -740,16 +685,15 @@ struct PeerPublicKeyEditor: View {
                     .lineLimit(2...4)
                     .adaptiveNoTextInputAutocapitalization()
                     .autocorrectionDisabled()
-
-                    if let validationError {
-                        Label(validationError, systemImage: "exclamationmark.triangle.fill")
-                            .font(.caption)
-                            .foregroundStyle(.red)
-                    }
                 } header: {
                     Text("peer_public_key")
                 } footer: {
-                    Text("peer_public_key_help")
+                    if let validationError {
+                        Text(validationError)
+                            .foregroundStyle(.red)
+                    } else {
+                        Text("peer_public_key_help")
+                    }
                 }
 
                 if !context.publicKey.isEmpty {
