@@ -146,7 +146,7 @@ struct StatusView<Manager: NetworkExtensionManagerProtocol>: View {
     }
     
     var doubleComlum: some View {
-        HStack(spacing: 0) {
+        HStack(spacing: columnSpacing) {
             Form {
                 Section("device.status") {
                     localStatus

@@ -19,7 +19,7 @@ struct AdaptiveNavigation<PrimaryView, SecondaryView, Enum>: View where PrimaryV
     var body: some View {
         Group {
             if sizeClass == .regular {
-                HStack(spacing: 0) {
+                HStack(spacing: columnSpacing) {
                     primaryColumn
                         .columnGutter(.trailing)
                         .frame(maxWidth: columnMaxWidth)
@@ -67,9 +67,21 @@ extension View {
 private struct ColumnGutter: ViewModifier {
     let edge: HorizontalEdge
     let minimum: CGFloat
+#if !os(macOS)
     @State private var extra: CGFloat = 0
+#endif
 
     func body(content: Content) -> some View {
+#if os(macOS)
+        if #available(macOS 14.0, *) {
+            let groupedFormMargin: CGFloat = 20
+            let edges: Edge.Set = edge == .leading ? .leading : .trailing
+            content
+                .contentMargins(edges, minimum - groupedFormMargin, for: .scrollContent)
+        } else {
+            content
+        }
+#else
         content
             .safeAreaInset(edge: edge, spacing: 0) {
                 Color.clear.frame(width: extra)
@@ -85,5 +97,6 @@ private struct ColumnGutter: ViewModifier {
                     }
                 }
             }
+#endif
     }
 }

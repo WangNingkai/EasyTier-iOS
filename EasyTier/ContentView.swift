@@ -3,9 +3,11 @@ import SwiftUI
 #if os(iOS)
 let columnMaxWidth: CGFloat = 450
 let columnMinWidth: CGFloat = 300
+let columnSpacing: CGFloat = -8
 #else
 let columnMaxWidth: CGFloat = 360
 let columnMinWidth: CGFloat = 300
+let columnSpacing: CGFloat = 0
 #endif
 
 struct ContentView<Manager: NetworkExtensionManagerProtocol>: View {
