@@ -26,5 +26,9 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 url = "2"
 uuid = "1"
 
+# netdev 0.31.0 imports libc::RTAX_MAX on iOS, which libc >= 0.2.190 gated behind target_os = "macos".
+[target.'cfg(target_os = "ios")'.dependencies]
+libc = "0.2, <=0.2.189"
+
 [dev-dependencies]
 tokio = { version = "1", features = ["test-util"] }
