@@ -553,7 +553,13 @@ struct DashboardView<Manager: NetworkExtensionManagerProtocol>: View {
                                     saveWebOptions()
                                     ready = true
                                 } else {
-                                    ready = await saveProfile()
+                                    do {
+                                        try currentProfile.validateForConnection()
+                                        ready = await saveProfile()
+                                    } catch {
+                                        errorMessage = .init(error.localizedDescription)
+                                        ready = false
+                                    }
                                 }
                                 if ready {
                                     do {
@@ -573,7 +579,12 @@ struct DashboardView<Manager: NetworkExtensionManagerProtocol>: View {
                         )
                         .adaptiveToolbarLabelStyle(padding: 10)
                     }
-                    .disabled((connectionMode == .local && !hasSelectedProfile && !isConnected) || (connectionMode == .web && webServer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !isConnected) || manager.isLoading || isPending)
+                    .disabled(
+                        (connectionMode == .local && (!hasSelectedProfile || currentProfile.isCredentialIncomplete) && !isConnected)
+                            || (connectionMode == .web && webServer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !isConnected)
+                            || manager.isLoading
+                            || isPending
+                    )
 #if os(iOS)
                     .buttonStyle(.plain)
 #endif

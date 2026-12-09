@@ -152,9 +152,55 @@ impl Drop for CleanupReservationGuard<'_> {
     }
 }
 
+fn push_normalized_dns_domain(domains: &mut Vec<String>, raw: &str) {
+    let normalized = raw.trim().trim_end_matches('.').to_ascii_lowercase();
+    if !normalized.is_empty() && !domains.contains(&normalized) {
+        domains.push(normalized);
+    }
+}
+
+fn collect_magic_dns_domains(
+    config: &TomlConfigLoader,
+    flags: &easytier::common::config::Flags,
+) -> Vec<String> {
+    let mut domains = Vec::new();
+    #[cfg(feature = "core-preview")]
+    {
+        let dns = config.get_dns();
+        if let Some(domain) = dns.as_ref().and_then(|d| d.domain.as_deref()) {
+            push_normalized_dns_domain(&mut domains, domain);
+        } else {
+            #[allow(deprecated)]
+            push_normalized_dns_domain(&mut domains, &flags.tld_dns_zone);
+        }
+        if domains.is_empty() {
+            domains.push("et.net".to_string());
+        }
+        if let Some(zones) = dns.and_then(|d| d.zone) {
+            for zone in zones.items {
+                push_normalized_dns_domain(&mut domains, &zone.origin);
+            }
+        }
+    }
+    #[cfg(not(feature = "core-preview"))]
+    {
+        let _ = config;
+        push_normalized_dns_domain(&mut domains, &flags.tld_dns_zone);
+        if domains.is_empty() {
+            domains.push("et.net".to_string());
+        }
+    }
+    domains
+}
+
 impl TunnelOptions {
-    fn from_config(config: &TomlConfigLoader) -> Self {
+    pub(super) fn from_config(config: &TomlConfigLoader) -> Self {
         let flags = config.get_flags();
+        let magic_dns_domains = if flags.accept_dns {
+            collect_magic_dns_domains(config, &flags)
+        } else {
+            Vec::new()
+        };
         Self {
             ipv4: config.get_ipv4().map(|v| v.to_string()),
             ipv6: config.get_ipv6().map(|v| v.to_string()),
@@ -166,6 +212,7 @@ impl TunnelOptions {
                 .map(|v| v.to_string())
                 .collect(),
             magic_dns: flags.accept_dns,
+            magic_dns_domains,
             dns: Vec::new(),
         }
     }
@@ -597,6 +644,11 @@ impl InstanceCoordinator {
                         | Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => {
                             // Before run, refresh only the cached options. Swift
                             // must not receive update before initialization completes.
+                            self.refresh_options(instance.generation);
+                        }
+                        #[cfg(feature = "core-preview")]
+                        Ok(GlobalCtxEvent::DhcpIpv6Changed(_, _)
+                            | GlobalCtxEvent::DhcpIpv6Conflicted(_)) => {
                             self.refresh_options(instance.generation);
                         }
                         Err(tokio::sync::broadcast::error::RecvError::Closed) => {

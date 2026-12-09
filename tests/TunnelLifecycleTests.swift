@@ -362,7 +362,48 @@ extension PacketTunnelProvider {
             precondition(live.lastError == "local route update failed" && live.cancelled)
             precondition(live.cancellationCount == 1)
         }
-        print("PASS: error descriptions, DHCP, forced rebind, serialized settings, coalesced event continuation, stale delete/run, stale session completion, one-shot timeout cancellation, local startup acknowledgement, local host options, local update and startup failures")
+
+        // v2.7.1 DNS domains and DHCPv6 RunningInfo handling.
+        var dnsOptions = EasyTierOptions()
+        dnsOptions.magicDNS = true
+        let defaultDNS = buildDNSServers(options: dnsOptions)
+        precondition(defaultDNS?.matchDomains == ["et.net"])
+        precondition(defaultDNS?.searchDomains == ["et.net"])
+
+        dnsOptions.magicDNSDomains = ["Corp.Internal.", "example.test.", "corp.internal"]
+        let customDNS = buildDNSServers(options: dnsOptions)
+        precondition(customDNS?.matchDomains == ["corp.internal", "example.test"])
+        precondition(customDNS?.searchDomains == ["corp.internal", "example.test"])
+
+        let legacyOptionsData = Data("""
+        {"mode":"local","config":"","magicDNS":true,"dns":[]}
+        """.utf8)
+        let decodedLegacyOptions = try! JSONDecoder().decode(EasyTierOptions.self, from: legacyOptionsData)
+        precondition(decodedLegacyOptions.magicDNSDomains.isEmpty)
+
+        let legacyTunnelOptionsData = Data("""
+        {"routes":[],"magicDNS":true,"dns":[]}
+        """.utf8)
+        let decodedLegacyTunnelOptions = try! JSONDecoder().decode(TunnelInstanceOptions.self, from: legacyTunnelOptionsData)
+        precondition(decodedLegacyTunnelOptions.magicDNSDomains.isEmpty)
+
+        // RunningInfo with virtual_ipv6 (DHCPv6) overrides static options.ipv6.
+        let runningInfoJSON = """
+        {
+          "my_node_info": {
+            "virtual_ipv6": {
+              "address": {"part1": 4245815296, "part2": 0, "part3": 0, "part4": 1},
+              "network_length": 64
+            }
+          },
+          "routes": []
+        }
+        """
+        let decodedRunningInfo = try! JSONDecoder().decode(RunningInfo.self, from: Data(runningInfoJSON.utf8))
+        precondition(decodedRunningInfo.myNodeInfo?.virtualIPv6?.address.description == "fd12::1")
+        precondition(decodedRunningInfo.myNodeInfo?.virtualIPv6?.networkLength == 64)
+
+        print("PASS: error descriptions, DHCP, forced rebind, serialized settings, coalesced event continuation, stale delete/run, stale session completion, one-shot timeout cancellation, local startup acknowledgement, local host options, local update and startup failures, v2.7.1 DNS domains and DHCPv6")
     }
 }
 

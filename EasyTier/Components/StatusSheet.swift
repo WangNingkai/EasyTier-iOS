@@ -330,6 +330,9 @@ struct NodeInfoSheet: View {
                         if let virtualIPv4 = nodeInfo.virtualIPv4 {
                             LabeledContent("virtual_ipv4", value: virtualIPv4.description)
                         }
+                        if let virtualIPv6 = nodeInfo.virtualIPv6 {
+                            LabeledContent("virtual_ipv6", value: virtualIPv6.description)
+                        }
                     }
                 } else {
                     Section {
@@ -366,9 +369,14 @@ struct IPInfoSheet: View {
         NavigationStack {
             Form {
                 if let nodeInfo {
-                    if let virtualIPv4 = nodeInfo.virtualIPv4 {
+                    if nodeInfo.virtualIPv4 != nil || nodeInfo.virtualIPv6 != nil {
                         Section("general") {
-                            LabeledContent("virtual_ipv4", value: virtualIPv4.description)
+                            if let virtualIPv4 = nodeInfo.virtualIPv4 {
+                                LabeledContent("virtual_ipv4", value: virtualIPv4.description)
+                            }
+                            if let virtualIPv6 = nodeInfo.virtualIPv6 {
+                                LabeledContent("virtual_ipv6", value: virtualIPv6.description)
+                            }
                         }
                     }
                     

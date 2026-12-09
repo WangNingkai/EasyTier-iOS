@@ -9,6 +9,50 @@ nonisolated enum ACLChainType: Int, Codable, CaseIterable, Identifiable {
     var id: Int { rawValue }
 
     static let configurableCases: [ACLChainType] = [.inbound, .outbound, .forward]
+
+    var protoName: String {
+        switch self {
+        case .unspecified: "UnspecifiedChain"
+        case .inbound: "Inbound"
+        case .outbound: "Outbound"
+        case .forward: "Forward"
+        }
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        if let rawValue = try? container.decode(Int.self) {
+            guard let value = Self(rawValue: rawValue) else {
+                throw DecodingError.dataCorruptedError(
+                    in: container,
+                    debugDescription: "Unknown ACLChainType value: \(rawValue)"
+                )
+            }
+            self = value
+            return
+        }
+        let name = try container.decode(String.self)
+        switch name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() {
+        case "unspecifiedchain", "unspecified":
+            self = .unspecified
+        case "inbound":
+            self = .inbound
+        case "outbound":
+            self = .outbound
+        case "forward":
+            self = .forward
+        default:
+            throw DecodingError.dataCorruptedError(
+                in: container,
+                debugDescription: "Unknown ACLChainType name: \(name)"
+            )
+        }
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(protoName)
+    }
 }
 
 nonisolated enum ACLAction: Int, Codable, CaseIterable, Identifiable {
@@ -19,6 +63,47 @@ nonisolated enum ACLAction: Int, Codable, CaseIterable, Identifiable {
     var id: Int { rawValue }
 
     static let configurableCases: [ACLAction] = [.allow, .drop]
+
+    var protoName: String {
+        switch self {
+        case .noop: "Noop"
+        case .allow: "Allow"
+        case .drop: "Drop"
+        }
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        if let rawValue = try? container.decode(Int.self) {
+            guard let value = Self(rawValue: rawValue) else {
+                throw DecodingError.dataCorruptedError(
+                    in: container,
+                    debugDescription: "Unknown ACLAction value: \(rawValue)"
+                )
+            }
+            self = value
+            return
+        }
+        let name = try container.decode(String.self)
+        switch name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() {
+        case "noop":
+            self = .noop
+        case "allow":
+            self = .allow
+        case "drop":
+            self = .drop
+        default:
+            throw DecodingError.dataCorruptedError(
+                in: container,
+                debugDescription: "Unknown ACLAction name: \(name)"
+            )
+        }
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(protoName)
+    }
 }
 
 nonisolated enum ACLProtocol: Int, Codable, CaseIterable, Identifiable {
@@ -32,6 +117,56 @@ nonisolated enum ACLProtocol: Int, Codable, CaseIterable, Identifiable {
     var id: Int { rawValue }
 
     static let configurableCases: [ACLProtocol] = [.any, .tcp, .udp, .icmp, .icmpV6]
+
+    var protoName: String {
+        switch self {
+        case .unspecified: "Unspecified"
+        case .tcp: "TCP"
+        case .udp: "UDP"
+        case .icmp: "ICMP"
+        case .icmpV6: "ICMPv6"
+        case .any: "Any"
+        }
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        if let rawValue = try? container.decode(Int.self) {
+            guard let value = Self(rawValue: rawValue) else {
+                throw DecodingError.dataCorruptedError(
+                    in: container,
+                    debugDescription: "Unknown ACLProtocol value: \(rawValue)"
+                )
+            }
+            self = value
+            return
+        }
+        let name = try container.decode(String.self)
+        switch name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() {
+        case "unspecified":
+            self = .unspecified
+        case "tcp":
+            self = .tcp
+        case "udp":
+            self = .udp
+        case "icmp":
+            self = .icmp
+        case "icmpv6":
+            self = .icmpV6
+        case "any":
+            self = .any
+        default:
+            throw DecodingError.dataCorruptedError(
+                in: container,
+                debugDescription: "Unknown ACLProtocol name: \(name)"
+            )
+        }
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(protoName)
+    }
 }
 
 nonisolated struct ACLConfig: Codable, Equatable {

@@ -7,6 +7,7 @@ import EasyTierShared
 // or the production App Group.
 struct NetworkProfile {
     var name = ""
+    var isCredentialIncomplete = false
     mutating func prepareForUse() throws {}
 }
 
@@ -47,9 +48,16 @@ enum ProfileStore {
 
 @MainActor
 enum NetworkExtensionManager {
+    enum ValidationError: Error {
+        case missingCredentialSecret
+    }
+
     static var savedOptions = EasyTierOptions()
     static var hasSavedOptions = true
     static func generateOptions(_ profile: inout NetworkProfile) throws -> EasyTierOptions {
+        if profile.isCredentialIncomplete {
+            throw ValidationError.missingCredentialSecret
+        }
         var options = EasyTierOptions()
         options.config = profile.name
         return options
@@ -631,6 +639,50 @@ private enum ProfileSelectionTests {
         precondition(dedupResult.toRemove.contains(where: { $0 === previewDisconnected2 }))
         precondition(dedupResult.toRemove.contains(where: { $0 === unknownProfile }))
         precondition(resolveTunnelManager(from: dedupResult.kept, preferredVersion: .preview) === connectedDup)
+
+        // Saving an incomplete credential draft saves the profile while clearing saved VPN options.
+        let incompleteSave = DashboardView("cred-draft")
+        incompleteSave.currentProfile.isCredentialIncomplete = true
+        var incompleteSavedDoc = false
+        incompleteSave.selectedSession.session?.onSave = { incompleteSavedDoc = true }
+        let incompleteSavedResult = await incompleteSave.saveProfile(saveOptions: true)
+        precondition(incompleteSavedResult && incompleteSavedDoc)
+        precondition(!NetworkExtensionManager.hasSavedOptions)
+
+        // A stale incomplete draft save must not clear another profile's Shortcut VPNConfig.
+        let staleIncomplete = DashboardView("cred-draft")
+        staleIncomplete.currentProfile.isCredentialIncomplete = true
+        let staleGate = SaveGate()
+        staleIncomplete.selectedSession.session?.onSave = { await staleGate.pause() }
+        let staleTask = Task { await staleIncomplete.saveProfile(saveOptions: true) }
+        await staleGate.waitUntilPaused()
+        staleIncomplete.shortcutSelect("shortcut-valid")
+        staleGate.resume()
+        let staleResult = await staleTask.value
+        precondition(staleResult)
+        precondition(NetworkExtensionManager.hasSavedOptions)
+        precondition(NetworkExtensionManager.savedOptions.config == "shortcut-valid")
+
+        // Selecting or entering local mode with an incomplete credential draft clears VPNConfig cleanly.
+        let switchView = DashboardView("valid")
+        let incompleteCandidate = ProfileSession("cred-draft")
+        incompleteCandidate.document.profile.isCredentialIncomplete = true
+        ProfileStore.onOpen = { _ in incompleteCandidate }
+        await switchView.loadProfile("cred-draft")
+        precondition(switchView.errorMessage == nil && switchView.hasSelectedProfile)
+        precondition(switchView.lastSelected == "cred-draft")
+        precondition(!NetworkExtensionManager.hasSavedOptions)
+
+        switchView.connectionMode = .web
+        switchView.selectedSession.session = nil
+        NetworkExtensionManager.savedOptions.mode = .web
+        NetworkExtensionManager.savedOptions.config = "web-mode"
+        NetworkExtensionManager.hasSavedOptions = true
+        var committedLocal = false
+        let preparedIncomplete = await switchView.prepareLocalConnection { committedLocal = true }
+        precondition(preparedIncomplete && committedLocal)
+        precondition(!NetworkExtensionManager.hasSavedOptions)
+        ProfileStore.onOpen = nil
 
         print("PASS: profile load/save failure recovery, retry and reselection, cancelled sync ownership, no-op sync during manual selection/rename, stale saves, external selection sync, superseded opens, Web config preservation, close/activate races, manual selection ownership, local mode preparation, dual-core resolution")
     }

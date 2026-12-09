@@ -41,7 +41,7 @@ struct NetworkEditView: View {
             Form {
                 basicSettings
                 NavigationLink("advanced_settings") { advancedSettings }
-                NavigationLink("dns_settings") { dnsSettings }
+                NavigationLink("dns_settings") { DNSSettingsView(profile: $profile) }
                 NavigationLink("route_settings") { routeSettings }
                 NavigationLink("port_forwards") { portForwardsSettings }
                 NavigationLink("acl.title") { ACLSettingsView(acl: $profile.acl) }
@@ -57,7 +57,7 @@ struct NetworkEditView: View {
             case .advanced:
                 advancedSettings
             case .dns:
-                dnsSettings
+                DNSSettingsView(profile: $profile)
             case .route:
                 routeSettings
             case .portForwards:
@@ -80,12 +80,64 @@ struct NetworkEditView: View {
         .scrollDismissesKeyboard(.immediately)
     }
 
+    private var credentialValidationError: String? {
+        guard profile.useCredential else { return nil }
+        let trimmed = profile.credentialSecret.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else {
+            return String(localized: "secure_mode_error.missing_credential_secret")
+        }
+        var copy = profile
+        do {
+            try copy.prepareSecureModeKeys(requireCredentialSecret: true)
+            return nil
+        } catch {
+            return error.localizedDescription
+        }
+    }
+
+    private var encryptionAlgorithmOptions: [String] {
+        var options = NetworkConfig.EncryptionAlgorithmOption.allCases.map(\.rawValue)
+        let current = NetworkConfig.EncryptionAlgorithmOption.normalize(profile.encryptionAlgorithm)
+        if !options.contains(current) {
+            options.append(current)
+        }
+        return options
+    }
+
+    private var encryptionAlgorithmBinding: Binding<String> {
+        Binding(
+            get: { NetworkConfig.EncryptionAlgorithmOption.normalize(profile.encryptionAlgorithm) },
+            set: { profile.encryptionAlgorithm = NetworkConfig.EncryptionAlgorithmOption.normalize($0) }
+        )
+    }
+
+    private func compressionLabel(for algorithm: NetworkConfig.CompressionAlgorithm) -> LocalizedStringKey {
+        switch algorithm {
+        case .none: "compression.none"
+        case .zstd: "compression.zstd"
+        case .lzo: "compression.lzo"
+        }
+    }
+
     var basicSettings: some View {
         Group {
             Section("virtual_ipv4") {
                 Toggle("dhcp", isOn: $profile.dhcp)
 
-                if !profile.dhcp {
+                if profile.dhcp {
+                    LabeledContent("dhcp_cidr") {
+                        TextField(
+                            "common_text.default",
+                            text: $profile.dhcpIPv4CIDR,
+                            prompt: Text("example.dhcp_cidr")
+                        )
+                        .labelsHidden()
+                        .font(.body.monospaced())
+                        .multilineTextAlignment(.trailing)
+                        .adaptiveNoTextInputAutocapitalization()
+                        .autocorrectionDisabled()
+                    }
+                } else {
                     LabeledContent("address") {
                         IPv4Field(ip: $profile.virtualIPv4.ip, length: $profile.virtualIPv4.length)
                     }
@@ -102,17 +154,81 @@ struct NetworkEditView: View {
                         .labelsHidden()
                         .multilineTextAlignment(.trailing)
                 }
-                
-                LabeledContent("network_secret") {
-                    SecureField(
-                        "common_text.empty",
-                        text: $profile.networkSecret,
-                        prompt: Text("common_text.empty")
-                    )
-                    .labelsHidden()
-                    .multilineTextAlignment(.trailing)
+
+                if !profile.useCredential {
+                    LabeledContent("network_secret") {
+                        SecureField(
+                            "common_text.empty",
+                            text: $profile.networkSecret,
+                            prompt: Text("common_text.empty")
+                        )
+                        .labelsHidden()
+                        .multilineTextAlignment(.trailing)
+                    }
+
+                    Toggle(
+                        isOn: Binding(
+                            get: { profile.enableSecureMode },
+                            set: { enabled in
+                                profile.enableSecureMode = enabled
+                                if enabled {
+                                    try? profile.prepareSecureModeKeys()
+                                }
+                            }
+                        )
+                    ) {
+                        Text("secure_mode")
+                        Text("secure_mode_hint")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+
+                    Button("use_credential") {
+                        withAnimation {
+                            profile.enterCredentialMode()
+                        }
+                    }
+#if os(macOS)
+                    .buttonStyle(.borderless)
+                    .tint(.accentColor)
+#endif
+                } else {
+                    LabeledContent("credential_secret") {
+                        SecureField(
+                            "credential_secret_hint",
+                            text: Binding(
+                                get: { profile.credentialSecret },
+                                set: { profile.updateCredentialSecret($0) }
+                            ),
+                            prompt: Text("credential_secret_hint")
+                        )
+                        .labelsHidden()
+                        .multilineTextAlignment(.trailing)
+                        .adaptiveNoTextInputAutocapitalization()
+                        .autocorrectionDisabled()
+                    }
+
+                    if let credentialValidationError {
+                        Label(credentialValidationError, systemImage: "exclamationmark.triangle.fill")
+                            .font(.caption)
+                            .foregroundStyle(.red)
+                    }
+
+                    Text("credential_mode_hint")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+
+                    Button("use_network_secret") {
+                        withAnimation {
+                            profile.exitCredentialMode()
+                        }
+                    }
+#if os(macOS)
+                    .buttonStyle(.borderless)
+                    .tint(.accentColor)
+#endif
                 }
-                
+
                 LabeledContent("hostname") {
                     TextField(
                         "common_text.default",
@@ -198,10 +314,11 @@ struct NetworkEditView: View {
                         text: Binding(
                             get: { $profile.instanceRecvBpsLimit.wrappedValue.map(String.init) ?? "" },
                             set: { newValue in
-                                if newValue.isEmpty {
+                                let trimmed = newValue.trimmingCharacters(in: .whitespacesAndNewlines)
+                                if trimmed.isEmpty {
                                     $profile.instanceRecvBpsLimit.wrappedValue = nil
-                                } else {
-                                    $profile.instanceRecvBpsLimit.wrappedValue = UInt64(newValue)
+                                } else if let parsed = UInt64(trimmed) {
+                                    $profile.instanceRecvBpsLimit.wrappedValue = (parsed == 0 || parsed == UInt64.max) ? nil : parsed
                                 }
                             }
                         ),
@@ -211,6 +328,18 @@ struct NetworkEditView: View {
                     .multilineTextAlignment(.trailing)
                     .numberKeyboardType()
                 }
+                Picker("data_compress_algo", selection: $profile.dataCompressAlgo) {
+                    ForEach(NetworkConfig.CompressionAlgorithm.allCases) { algo in
+                        Text(compressionLabel(for: algo)).tag(algo)
+                    }
+                }
+                if !profile.disableEncryption {
+                    Picker("encryption_algorithm", selection: encryptionAlgorithmBinding) {
+                        ForEach(encryptionAlgorithmOptions, id: \.self) { option in
+                            Text(verbatim: option).tag(option)
+                        }
+                    }
+                }
             } header: {
                 Text("general")
             } footer: {
@@ -219,34 +348,42 @@ struct NetworkEditView: View {
                     + Text("instance_recv_bps_limit_help")
             }
 
-            Section {
-                Toggle(
-                    "common_text.enable",
-                    isOn: Binding(
-                        get: { profile.enableSecureMode },
-                        set: { enabled in
-                            profile.enableSecureMode = enabled
-                            if enabled {
-                                try? profile.prepareSecureModeKeys()
-                            }
-                        }
-                    )
-                )
-                if profile.enableSecureMode {
-                    LabeledContent("local_private_key") {
+            Section("virtual_ipv6") {
+                Toggle("dhcpv6", isOn: $profile.dhcpv6)
+                if profile.dhcpv6 {
+                    LabeledContent("dhcpv6_cidr") {
                         TextField(
-                            "common_text.empty",
-                            text: Binding(
-                                get: { profile.secureModeLocalPrivateKey },
-                                set: { profile.updateSecureModePrivateKey($0) }
-                            ),
-                            prompt: Text("common_text.empty"),
-                            axis: .vertical
+                            "common_text.default",
+                            text: $profile.dhcpIPv6CIDR,
+                            prompt: Text("example.dhcpv6_cidr")
                         )
                         .labelsHidden()
                         .font(.body.monospaced())
+                        .multilineTextAlignment(.trailing)
                         .adaptiveNoTextInputAutocapitalization()
                         .autocorrectionDisabled()
+                    }
+                }
+            }
+
+            if profile.enableSecureMode {
+                Section {
+                    if !profile.useCredential {
+                        LabeledContent("local_private_key") {
+                            TextField(
+                                "common_text.empty",
+                                text: Binding(
+                                    get: { profile.secureModeLocalPrivateKey },
+                                    set: { profile.updateSecureModePrivateKey($0) }
+                                ),
+                                prompt: Text("common_text.empty"),
+                                axis: .vertical
+                            )
+                            .labelsHidden()
+                            .font(.body.monospaced())
+                            .adaptiveNoTextInputAutocapitalization()
+                            .autocorrectionDisabled()
+                        }
                     }
                     LabeledContent("local_public_key") {
                         Group {
@@ -260,35 +397,16 @@ struct NetworkEditView: View {
                         }
                         .font(.body.monospaced())
                     }
-                }
-            } header: {
-                Text("secure_mode")
-            } footer: {
-                Text("secure_mode_help")
-            }
-            
-            Section("vpn_portal_config") {
-                Toggle(
-                    "common_text.enable",
-                    isOn: $profile.enableVPNPortal
-                )
-                if profile.enableVPNPortal {
-                    LabeledContent("vpn_portal_client_network") {
-                        IPv4Field(ip: $profile.vpnPortalClientCIDR.ip, length: $profile.vpnPortalClientCIDR.length)
-                    }
-                    LabeledContent("vpn_portal_listen_port") {
-                        TextField(
-                            "example.vpn_portal_listen_port",
-                            value: $profile.vpnPortalListenPort,
-                            formatter: NumberFormatter(),
-                            prompt: Text("example.vpn_portal_listen_port")
-                        )
-                        .labelsHidden()
-                        .multilineTextAlignment(.trailing)
-                        .numberKeyboardType()
+                } header: {
+                    Text("secure_mode")
+                } footer: {
+                    if !profile.useCredential {
+                        Text("secure_mode_help")
                     }
                 }
             }
+
+            VPNPortalSettingsSection(profile: $profile)
             
             Section("listener_urls") {
                 ListEditor(newItemTitle: "common_text.add_listener_url", items: $profile.listenerURLs, addItemFactory: { "" }, rowContent: {
@@ -380,62 +498,10 @@ struct NetworkEditView: View {
             isVisible: !profile.listenerURLs.isEmpty
                 || (profile.enableRelayNetworkWhitelist && !profile.relayNetworkWhitelist.isEmpty)
                 || !profile.mappedListeners.isEmpty
+                || (profile.enableVPNPortal && !profile.vpnPortalClients.isEmpty)
         )
     }
-    
-    var dnsSettings: some View {
-        Form {
-            Section {
-                Toggle(
-                    "common_text.enable",
-                    isOn: $profile.enableMagicDNS
-                )
-                if profile.enableMagicDNS {
-                    LabeledContent("tld_dns_zone") {
-                        TextField(
-                            "example.tld_dns_zone",
-                            text: $profile.magicDNSTLD,
-                            prompt: Text("example.tld_dns_zone")
-                        )
-                        .labelsHidden()
-                        .multilineTextAlignment(.trailing)
-                    }
-                }
-            } header: {
-                Text("magic_dns")
-            } footer: {
-                Text("magic_dns_help")
-            }
-            
-            Section {
-                Toggle(
-                    "common_text.enable",
-                    isOn: $profile.enableOverrideDNS
-                )
-                if profile.enableOverrideDNS {
-                    ListEditor(newItemTitle: "common_text.add_dns", items: $profile.overrideDNS, addItemFactory: { "" }, rowContent: { dns in
-                        HStack {
-                            Text("address")
-                                .foregroundStyle(.secondary)
-                            Spacer()
-                            IPv4Field(ip: dns.text)
-                        }
-                    })
-                }
-            } header: {
-                Text("override_dns")
-            } footer: {
-                Text("override_dns_help")
-            }
-        }
-        .navigationTitle("dns_settings")
-        .scrollDismissesKeyboard(.immediately)
-        .formStyle(.grouped)
-        .listEditingToolbar(
-            isVisible: profile.enableOverrideDNS && !profile.overrideDNS.isEmpty
-        )
-    }
-    
+
     var routeSettings: some View {
         Form {
             proxyCIDRsSettings

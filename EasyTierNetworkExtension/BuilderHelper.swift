@@ -37,7 +37,13 @@ func buildSettings(_ options: EasyTierOptions) -> NEPacketTunnelNetworkSettings 
         settings.ipv4Settings = ipv4Settings
     }
 
-    if let ipv6CIDR = options.ipv6?.split(separator: "/"), ipv6CIDR.count == 2 {
+    let ipv6AddressString: String?
+    if let ipv6 = runningInfo?.myNodeInfo?.virtualIPv6 {
+        ipv6AddressString = "\(ipv6.address.description)/\(ipv6.networkLength)"
+    } else {
+        ipv6AddressString = options.ipv6
+    }
+    if let ipv6CIDR = ipv6AddressString?.split(separator: "/"), ipv6CIDR.count == 2 {
         let ip = ipv6CIDR[0], cidrStr = ipv6CIDR[1]
         if let cidr = Int(cidrStr), (0...128).contains(cidr), let address = IPv6Address(String(ip)) {
             settings.ipv6Settings = .init(
@@ -137,7 +143,22 @@ func buildIPv4Routes(info: RunningInfo?, options: EasyTierOptions) -> [NEIPv4Rou
     }
 }
 
+func normalizeMagicDNSDomains(_ domains: [String]) -> [String] {
+    var seen = Set<String>()
+    var normalized: [String] = []
+    for raw in domains {
+        var domain = raw.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        while domain.hasSuffix(".") {
+            domain.removeLast()
+        }
+        guard !domain.isEmpty, seen.insert(domain).inserted else { continue }
+        normalized.append(domain)
+    }
+    return normalized.isEmpty ? ["et.net"] : normalized
+}
+
 func buildDNSServers(options: EasyTierOptions) -> NEDNSSettings? {
+    let magicDomains = normalizeMagicDNSDomains(options.magicDNSDomains)
     var settings: NEDNSSettings
     if !options.dns.isEmpty {
         logger.info("buildDNSServers() use override dns: \(options.dns.count)")
@@ -145,14 +166,14 @@ func buildDNSServers(options: EasyTierOptions) -> NEDNSSettings? {
         settings.matchDomains = [""]
     } else if options.magicDNS {
         settings = .init(servers: [magicDNSCIDR.address.description])
-        settings.matchDomains = ["et.net"]
+        settings.matchDomains = magicDomains
     } else {
         return nil
     }
-    
+
     if options.magicDNS {
         logger.info("buildDNSServers() enabled magic dns")
-        settings.searchDomains = ["et.net"]
+        settings.searchDomains = magicDomains
     }
     return settings
 }

@@ -349,6 +349,8 @@ struct TunnelOptions {
     routes: Vec<String>,
     #[serde(rename = "magicDNS")]
     magic_dns: bool,
+    #[serde(rename = "magicDNSDomains", default)]
+    magic_dns_domains: Vec<String>,
     dns: Vec<String>,
 }
 
@@ -602,5 +604,89 @@ mod tests {
         assert_eq!(value["status"], "waiting_config");
         assert_eq!(value["serverConnected"], true);
         assert_eq!(value["generation"], 3);
+    }
+
+    #[cfg(feature = "core-preview")]
+    #[test]
+    fn v271_toml_contract_parses_and_populates_magic_dns_domains() {
+        let toml = r#"
+instance_name = "node-a"
+instance_id = "018f85a8-a9d0-7d4c-b73d-4ab62c048a20"
+dhcp = "192.168.100.0/24"
+dhcpv6 = "fd12::/64"
+tcp_stun_servers = ["tcp-stun.example.com:3478"]
+
+[network_identity]
+network_name = "corp"
+
+[secure_mode]
+enabled = true
+local_private_key = "YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWE="
+
+[dns]
+domain = "corp.internal."
+
+[[dns.zone]]
+origin = "example.test."
+ttl = 120
+
+[[dns.zone.records]]
+name = "www"
+type = "A"
+ttl = 60
+value = "192.0.2.1"
+
+[vpn_portal_config]
+wireguard_listen = "0.0.0.0:51820"
+wireguard_private_key = "YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWE="
+
+[[vpn_portal_config.clients]]
+name = "alice"
+virtual_ip = "10.144.144.10/24"
+groups = ["staff"]
+
+[[managed_credentials]]
+credential_id = "cred-1"
+credential_secret = "secret"
+groups = ["ops"]
+allow_relay = true
+allowed_proxy_cidrs = ["10.0.0.0/24"]
+expiry_unix = 2000000000
+
+[acl.acl_v1]
+
+[[acl.acl_v1.chains]]
+name = "inbound"
+chain_type = "Inbound"
+enabled = true
+default_action = "Drop"
+
+[[acl.acl_v1.chains.rules]]
+name = "allow-tcp"
+protocol = "TCP"
+action = "Allow"
+enabled = true
+
+[flags]
+accept_dns = true
+data_compress_algo = "Lzo"
+encryption_algorithm = "chacha20-poly1305"
+prefer_peer_relay = true
+enable_udp_fec = true
+enable_udp_fec_kcp = true
+enable_udp_fec_quic = true
+socket_mark = 66
+instance_recv_bps_limit = "18446744073709551613"
+
+[source]
+source = "web"
+"#;
+        let config = TomlConfigLoader::new_from_str(toml).unwrap();
+        let options = TunnelOptions::from_config(&config);
+        assert!(options.magic_dns);
+        assert_eq!(
+            options.magic_dns_domains,
+            vec!["corp.internal".to_string(), "example.test".to_string()]
+        );
     }
 }

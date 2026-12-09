@@ -69,7 +69,10 @@ extension DashboardView {
             }
             var options: EasyTierOptions?
             if updateConnection, let candidate {
-                options = try NetworkExtensionManager.generateOptions(&candidate.document.profile)
+                try candidate.document.profile.prepareForUse()
+                if !candidate.document.profile.isCredentialIncomplete {
+                    options = try NetworkExtensionManager.generateOptions(&candidate.document.profile)
+                }
                 try await candidate.save()
             }
             guard isCurrentSelection() else {
@@ -126,12 +129,22 @@ extension DashboardView {
         let mode = connectionMode
         if hasSelectedProfile, let session = selectedSession.session {
             do {
-                let options = try NetworkExtensionManager.generateOptions(&session.document.profile)
+                try session.document.profile.prepareForUse()
+                let options: EasyTierOptions?
+                if session.document.profile.isCredentialIncomplete {
+                    options = nil
+                } else {
+                    options = try NetworkExtensionManager.generateOptions(&session.document.profile)
+                }
                 try await session.save()
                 guard !Task.isCancelled, !isTunnelActive, connectionMode == mode,
                       lastSelected == selection, selectedSession.session === session else { return false }
                 currentProfile = session.document.profile
-                NetworkExtensionManager.saveOptions(options)
+                if let options {
+                    NetworkExtensionManager.saveOptions(options)
+                } else {
+                    clearConnectionOptions()
+                }
                 onCommit()
                 return true
             } catch {
@@ -160,7 +173,13 @@ extension DashboardView {
                 await session.close()
                 return false
             }
-            let options = try NetworkExtensionManager.generateOptions(&session.document.profile)
+            try session.document.profile.prepareForUse()
+            let options: EasyTierOptions?
+            if session.document.profile.isCredentialIncomplete {
+                options = nil
+            } else {
+                options = try NetworkExtensionManager.generateOptions(&session.document.profile)
+            }
             try await session.save()
             guard !Task.isCancelled, !isTunnelActive, connectionMode == mode, lastSelected == selection else {
                 await session.close()
@@ -176,7 +195,11 @@ extension DashboardView {
             }
             selectedSession.session = session
             currentProfile = session.document.profile
-            NetworkExtensionManager.saveOptions(options)
+            if let options {
+                NetworkExtensionManager.saveOptions(options)
+            } else {
+                clearConnectionOptions()
+            }
             onCommit()
             return true
         } catch {
@@ -213,17 +236,22 @@ extension DashboardView {
             do {
                 try currentProfile.prepareForUse()
                 session.document.profile = currentProfile
+                let shouldSyncOptions = saveOptions && connectionMode == .local && lastSelected == session.name
                 let options: EasyTierOptions?
-                if saveOptions && connectionMode == .local && lastSelected == session.name {
+                if shouldSyncOptions && !session.document.profile.isCredentialIncomplete {
                     options = try NetworkExtensionManager.generateOptions(&session.document.profile)
                     currentProfile = session.document.profile
                 } else {
                     options = nil
                 }
                 try await session.save()
-                if let options, connectionMode == .local,
+                if shouldSyncOptions, connectionMode == .local,
                    lastSelected == session.name, selectedSession.session === session {
-                    NetworkExtensionManager.saveOptions(options)
+                    if let options {
+                        NetworkExtensionManager.saveOptions(options)
+                    } else {
+                        clearConnectionOptions()
+                    }
                 }
             } catch {
                 profileSelectionLogger.error("save failed: \(error)")

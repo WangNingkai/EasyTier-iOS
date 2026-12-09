@@ -173,6 +173,7 @@ struct NetworkStatus: Codable {
             }
         }
         var virtualIPv4: IPv4CIDR?
+        var virtualIPv6: IPv6CIDR?
         var hostname: String
         var version: String
         var ips: IPList?
@@ -183,6 +184,7 @@ struct NetworkStatus: Codable {
 
         enum CodingKeys: String, CodingKey {
             case virtualIPv4 = "virtual_ipv4"
+            case virtualIPv6 = "virtual_ipv6"
             case hostname, version
             case ips
             case stunInfo = "stun_info"
@@ -493,6 +495,7 @@ extension NetworkStatus.MyNodeInfo {
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         virtualIPv4 = try container.decodeIfPresent(NetworkStatus.IPv4CIDR.self, forKey: .virtualIPv4)
+        virtualIPv6 = try container.decodeIfPresent(NetworkStatus.IPv6CIDR.self, forKey: .virtualIPv6)
         hostname = try container.decodeIfPresent(String.self, forKey: .hostname) ?? ""
         version = try container.decodeIfPresent(String.self, forKey: .version) ?? ""
         ips = try container.decodeIfPresent(IPList.self, forKey: .ips)

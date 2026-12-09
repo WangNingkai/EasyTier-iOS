@@ -25,3 +25,9 @@ xcrun swiftc -swift-version 5 -parse-as-library \
   EasyTier/Views/DashboardView+Profiles.swift tests/ProfileSelectionTests.swift \
   -o "$test_dir/profile-tests"
 "$test_dir/profile-tests"
+xcrun swiftc -swift-version 5 -parse-as-library \
+  -module-cache-path "$test_dir/cache" \
+  EasyTier/Models/{ACLModels,ConfigModels,ProfileModels}.swift \
+  EasyTier/Utils/TextItem.swift tests/ConfigModelTests.swift \
+  -o "$test_dir/config-model-tests"
+"$test_dir/config-model-tests"

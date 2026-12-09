@@ -87,6 +87,7 @@ private func prepareProfileForConnection(_ requestedProfile: NetworkProfileEntit
     let session = try await ProfileStore.openSession(named: profileName)
     do {
         var profile = session.document.profile
+        try profile.validateForConnection()
         let options = try NetworkExtensionManager.generateOptions(&profile)
         session.document.profile = profile
         try await session.save()

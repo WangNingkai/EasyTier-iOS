@@ -118,12 +118,13 @@ public struct EasyTierOptions: Codable {
     public var logLevel: LogLevel = .info
     public var logMaxSizeMB: Int = EasyTierOptions.defaultLogMaxSizeMB
     public var magicDNS: Bool = false
+    public var magicDNSDomains: [String] = []
     public var dns: [String] = []
 
     public init() {}
 
     private enum CodingKeys: String, CodingKey {
-        case mode, webManagement, config, ipv4, ipv6, mtu, routes, logLevel, logMaxSizeMB, magicDNS, dns
+        case mode, webManagement, config, ipv4, ipv6, mtu, routes, logLevel, logMaxSizeMB, magicDNS, magicDNSDomains, dns
     }
 
     public init(from decoder: Decoder) throws {
@@ -138,6 +139,7 @@ public struct EasyTierOptions: Codable {
         logLevel = try container.decodeIfPresent(LogLevel.self, forKey: .logLevel) ?? .info
         logMaxSizeMB = max(0, try container.decodeIfPresent(Int.self, forKey: .logMaxSizeMB) ?? Self.defaultLogMaxSizeMB)
         magicDNS = try container.decodeIfPresent(Bool.self, forKey: .magicDNS) ?? false
+        magicDNSDomains = try container.decodeIfPresent([String].self, forKey: .magicDNSDomains) ?? []
         dns = try container.decodeIfPresent([String].self, forKey: .dns) ?? []
     }
 }
@@ -157,7 +159,41 @@ public struct TunnelInstanceOptions: Codable, Equatable {
     public var mtu: Int?
     public var routes: [String]
     public var magicDNS: Bool
+    public var magicDNSDomains: [String]
     public var dns: [String]
+
+    public init(
+        ipv4: String? = nil,
+        ipv6: String? = nil,
+        mtu: Int? = nil,
+        routes: [String] = [],
+        magicDNS: Bool = false,
+        magicDNSDomains: [String] = [],
+        dns: [String] = []
+    ) {
+        self.ipv4 = ipv4
+        self.ipv6 = ipv6
+        self.mtu = mtu
+        self.routes = routes
+        self.magicDNS = magicDNS
+        self.magicDNSDomains = magicDNSDomains
+        self.dns = dns
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case ipv4, ipv6, mtu, routes, magicDNS, magicDNSDomains, dns
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        ipv4 = try container.decodeIfPresent(String.self, forKey: .ipv4)
+        ipv6 = try container.decodeIfPresent(String.self, forKey: .ipv6)
+        mtu = try container.decodeIfPresent(Int.self, forKey: .mtu)
+        routes = try container.decodeIfPresent([String].self, forKey: .routes) ?? []
+        magicDNS = try container.decodeIfPresent(Bool.self, forKey: .magicDNS) ?? false
+        magicDNSDomains = try container.decodeIfPresent([String].self, forKey: .magicDNSDomains) ?? []
+        dns = try container.decodeIfPresent([String].self, forKey: .dns) ?? []
+    }
 
     public func applying(to source: EasyTierOptions) -> EasyTierOptions {
         var result = source
@@ -167,6 +203,9 @@ public struct TunnelInstanceOptions: Codable, Equatable {
         result.mtu = source.mode == .local ? (source.mtu ?? mtu) : mtu
         result.routes = routes
         result.magicDNS = magicDNS
+        result.magicDNSDomains = source.mode == .local
+            ? (source.magicDNSDomains.isEmpty ? magicDNSDomains : source.magicDNSDomains)
+            : magicDNSDomains
         result.dns = source.mode == .local ? source.dns : dns
         return result
     }

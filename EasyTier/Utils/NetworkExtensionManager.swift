@@ -191,7 +191,7 @@ class NetworkExtensionManager: NetworkExtensionManagerProtocol {
     }
     
     static func generateOptions(_ profile: inout NetworkProfile) throws -> EasyTierOptions {
-        try profile.prepareForUse()
+        try profile.validateForConnection()
         var options = EasyTierOptions()
         var config = profile.toConfig()
         if config.hostname == nil && UserDefaults.standard.bool(forKey: "useRealDeviceNameAsDefault") {
@@ -233,6 +233,7 @@ class NetworkExtensionManager: NetworkExtensionManagerProtocol {
         }
         if profile.enableMagicDNS {
             options.magicDNS = true
+            options.magicDNSDomains = profile.effectiveMagicDNSDomains
         }
         if profile.enableOverrideDNS {
             options.dns = profile.overrideDNS.compactMap { $0.text.isEmpty ? nil : $0.text }
