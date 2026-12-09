@@ -21,7 +21,8 @@ private enum ConfigModelTests {
         try testACLEnumStringAndLegacyIntDecoding()
         try testConfigSourceAndPreservedFields()
         testVPNPortalClientValidation()
-        print("PASS: DHCP/DHCPv6, VPN portal v2.7.1, credential mode, DNS zones, compression/encryption/flags, ACL enums, ConfigSource")
+        try testLegacyConfigMigrationDetectionAndIdempotency()
+        print("PASS: DHCP/DHCPv6, VPN portal v2.7.1, credential mode, DNS zones, compression/encryption/flags, ACL enums, ConfigSource, ConfigMigration")
     }
 
     private static func testDHCPAndDHCPv6RoundTrip() throws {
@@ -390,5 +391,154 @@ private enum ConfigModelTests {
 
         precondition(client("bob-1", "10.14.14.3", "24").validate(existingNames: existingNames, existingIPv4Addresses: existingIPs, hostStaticIPv4: hostIP) == nil)
         precondition(client(String(repeating: "a", count: 63), "10.14.14.3", "24").validate(existingNames: existingNames, existingIPv4Addresses: existingIPs) == nil)
+    }
+
+    private static func testLegacyConfigMigrationDetectionAndIdempotency() throws {
+        let legacyJSON = """
+        {
+          "instance_name": "legacy-corp",
+          "vpn_portal_config": {
+            "client_cidr": "10.14.14.0/24",
+            "wireguard_listen": "0.0.0.0:22022"
+          },
+          "acl": {
+            "acl_v1": {
+              "chains": [
+                {
+                  "name": "inbound",
+                  "chain_type": 1,
+                  "enabled": true,
+                  "default_action": 2,
+                  "rules": [
+                    {
+                      "name": "allow-tcp",
+                      "protocol": 1,
+                      "action": 1,
+                      "enabled": true
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "flags": {
+            "data_compress_algo": 2,
+            "tld_dns_zone": "corp.lan.",
+            "encryption_algorithm": "openssl-aes-gcm"
+          },
+          "source": {
+            "source": "webhook"
+          }
+        }
+        """
+
+        let probe = try decodeJSON(LegacyConfigMigrationProbe.self, from: legacyJSON)
+        precondition(!probe.report.isEmpty)
+        precondition(probe.report.legacyVPNPortalCIDR == "10.14.14.0/24")
+        precondition(probe.report.requiresAttention)
+        precondition(probe.report.generatedVPNPortalKey)
+        precondition(Set(probe.report.changes) == Set([
+            .compressionAlgorithm,
+            .magicDNSDomain,
+            .encryptionAlgorithmAlias,
+            .aclEnums,
+            .vpnPortalLegacyCIDR,
+            .configSourceWebhook,
+        ]))
+
+        // Enabled portal with legacy client_cidr + existing server key, but no clients:
+        // requires reconfiguration, but did not generate a new key.
+        let preservedKeyPortalJSON = """
+        {
+          "vpn_portal_config": {
+            "enabled": true,
+            "client_cidr": "10.14.14.0/24",
+            "wireguard_listen": "0.0.0.0:22022",
+            "wireguard_private_key": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+          }
+        }
+        """
+        let preservedKeyProbe = try decodeJSON(LegacyConfigMigrationProbe.self, from: preservedKeyPortalJSON)
+        precondition(preservedKeyProbe.report.changes == [.vpnPortalLegacyCIDR])
+        precondition(preservedKeyProbe.report.requiresAttention)
+        precondition(!preservedKeyProbe.report.generatedVPNPortalKey)
+
+        // Disabled portal with legacy client_cidr only: removes obsolete field automatically without attention.
+        let disabledPortalJSON = """
+        {
+          "vpn_portal_config": {
+            "enabled": false,
+            "client_cidr": "10.14.14.0/24",
+            "wireguard_listen": "0.0.0.0:22022"
+          }
+        }
+        """
+        let disabledPortalProbe = try decodeJSON(LegacyConfigMigrationProbe.self, from: disabledPortalJSON)
+        precondition(disabledPortalProbe.report.changes == [.vpnPortalObsoleteCIDR])
+        precondition(!disabledPortalProbe.report.requiresAttention)
+        precondition(!disabledPortalProbe.report.generatedVPNPortalKey)
+
+        // Mixed-format portal with key + clients + leftover client_cidr: removes obsolete field automatically.
+        let mixedPortalJSON = """
+        {
+          "vpn_portal_config": {
+            "enabled": true,
+            "client_cidr": "10.14.14.0/24",
+            "wireguard_listen": "0.0.0.0:22022",
+            "wireguard_private_key": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "clients": [
+              { "name": "alice", "virtual_ip": "10.14.14.2/24", "groups": [] }
+            ]
+          }
+        }
+        """
+        let mixedPortalProbe = try decodeJSON(LegacyConfigMigrationProbe.self, from: mixedPortalJSON)
+        precondition(mixedPortalProbe.report.changes == [.vpnPortalObsoleteCIDR])
+        precondition(!mixedPortalProbe.report.requiresAttention)
+        precondition(!mixedPortalProbe.report.generatedVPNPortalKey)
+
+        var migratedProfile = NetworkProfile(from: try decodeJSON(NetworkConfig.self, from: legacyJSON))
+        try migratedProfile.prepareForUse()
+        let encodedData = try JSONEncoder().encode(migratedProfile.toConfig())
+        let encodedJSON = String(decoding: encodedData, as: UTF8.self)
+        let secondProbe = try decodeJSON(LegacyConfigMigrationProbe.self, from: encodedJSON)
+        precondition(secondProbe.report.isEmpty)
+
+        // Clean 2.7.1 configuration should not report pending migrations.
+        let v271JSON = """
+        {
+          "dns": { "domain": "et.net." },
+          "vpn_portal_config": {
+            "enabled": true,
+            "wireguard_listen": "0.0.0.0:22022",
+            "wireguard_private_key": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "clients": [
+              { "name": "alice", "virtual_ip": "10.14.14.2/24", "groups": [] }
+            ]
+          },
+          "acl": {
+            "acl_v1": {
+              "chains": [
+                {
+                  "name": "inbound",
+                  "chain_type": "Inbound",
+                  "enabled": true,
+                  "default_action": "Drop",
+                  "rules": [
+                    { "name": "allow-tcp", "protocol": "TCP", "action": "Allow", "enabled": true }
+                  ]
+                }
+              ]
+            }
+          },
+          "flags": {
+            "data_compress_algo": "Zstd",
+            "encryption_algorithm": "aes-256-gcm"
+          },
+          "source": { "source": "web" }
+        }
+        """
+        let v271Probe = try decodeJSON(LegacyConfigMigrationProbe.self, from: v271JSON)
+        precondition(v271Probe.report.isEmpty)
     }
 }

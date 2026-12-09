@@ -8,7 +8,12 @@ import EasyTierShared
 struct NetworkProfile {
     var name = ""
     var isCredentialIncomplete = false
-    mutating func prepareForUse() throws {}
+    var prepareError: Error? = nil
+    mutating func prepareForUse() throws {
+        if let prepareError {
+            throw prepareError
+        }
+    }
 }
 
 struct TextItem {
@@ -22,6 +27,7 @@ enum ProfileStoreError: Error { case conflict }
 final class ProfileSession {
     final class Document {
         var profile: NetworkProfile
+        var pendingMigration: ConfigMigrationReport?
         init(_ name: String) { profile = NetworkProfile(name: name) }
     }
     let name: String
@@ -88,9 +94,13 @@ final class DashboardView {
     var connectionMode = EasyTierConnectionMode.local
     var isTunnelActive = false
     var errorMessage: TextItem?
+    var migratedNotices: [(String, ConfigMigrationReport)] = []
     var autoSaveTask: Task<Void, Never>?
     var connectionDefaults: MemoryDefaults? = MemoryDefaults()
     func handleConflict(configName: String?) { errorMessage = TextItem(configName ?? "conflict") }
+    func handleConfigMigration(configName: String, report: ConfigMigrationReport) {
+        migratedNotices.append((configName, report))
+    }
 
     init(_ name: String) {
         selectedSession.session = ProfileSession(name)
@@ -682,6 +692,111 @@ private enum ProfileSelectionTests {
         let preparedIncomplete = await switchView.prepareLocalConnection { committedLocal = true }
         precondition(preparedIncomplete && committedLocal)
         precondition(!NetworkExtensionManager.hasSavedOptions)
+        ProfileStore.onOpen = nil
+
+        // Startup synchronization automatically saves and clears pending migration, refreshes VPNConfig, and notifies once.
+        let migrationReport = ConfigMigrationReport(
+            changes: [.compressionAlgorithm, .vpnPortalLegacyCIDR],
+            legacyVPNPortalCIDR: "10.14.14.0/24"
+        )
+        let startupMigrated = DashboardView("legacy")
+        startupMigrated.selectedSession.session = nil
+        NetworkExtensionManager.savedOptions.config = "stale-legacy"
+        let legacySession = ProfileSession("legacy")
+        legacySession.document.pendingMigration = migrationReport
+        var savedLegacyDoc = 0
+        legacySession.onSave = { savedLegacyDoc += 1 }
+        ProfileStore.onOpen = { _ in legacySession }
+        await startupMigrated.synchronizeSelectedProfile()
+        precondition(savedLegacyDoc == 1)
+        precondition(legacySession.document.pendingMigration == nil)
+        precondition(NetworkExtensionManager.savedOptions.config == "legacy")
+        precondition(startupMigrated.migratedNotices.count == 1)
+        precondition(startupMigrated.migratedNotices[0].0 == "legacy" && startupMigrated.migratedNotices[0].1 == migrationReport)
+
+        // Failed migration save preserves pendingMigration and keeps editor accessible for repair.
+        let failedMigration = DashboardView("legacy-fail")
+        failedMigration.selectedSession.session = nil
+        NetworkExtensionManager.savedOptions.config = "previous-options"
+        let failedSession = ProfileSession("legacy-fail")
+        failedSession.document.pendingMigration = migrationReport
+        failedSession.onSave = { throw CocoaError(.fileWriteNoPermission) }
+        ProfileStore.onOpen = { _ in failedSession }
+        await failedMigration.synchronizeSelectedProfile()
+        precondition(failedMigration.errorMessage != nil)
+        precondition(failedMigration.hasSelectedProfile)
+        precondition(failedMigration.selectedSession.session === failedSession)
+        precondition(failedMigration.currentProfile.name == "legacy-fail")
+        precondition(failedSession.document.pendingMigration == migrationReport)
+        precondition(failedMigration.migratedNotices.isEmpty)
+        precondition(NetworkExtensionManager.savedOptions.config == "previous-options")
+
+        // Startup migration prepareForUse() failure also keeps editor accessible so invalid fields can be repaired.
+        let invalidLegacy = DashboardView("legacy-invalid-key")
+        invalidLegacy.selectedSession.session = nil
+        NetworkExtensionManager.savedOptions.config = "previous-valid"
+        let invalidLegacySession = ProfileSession("legacy-invalid-key")
+        invalidLegacySession.document.profile.prepareError = NetworkExtensionManager.ValidationError.missingCredentialSecret
+        invalidLegacySession.document.pendingMigration = migrationReport
+        ProfileStore.onOpen = { _ in invalidLegacySession }
+        await invalidLegacy.synchronizeSelectedProfile()
+        precondition(invalidLegacy.errorMessage != nil)
+        precondition(invalidLegacy.hasSelectedProfile)
+        precondition(invalidLegacy.selectedSession.session === invalidLegacySession)
+        precondition(invalidLegacy.currentProfile.name == "legacy-invalid-key")
+        precondition(invalidLegacySession.document.pendingMigration == migrationReport)
+        precondition(invalidLegacy.migratedNotices.isEmpty)
+        precondition(NetworkExtensionManager.savedOptions.config == "previous-valid")
+
+        // Manual profile load migrates and reports notice.
+        let manualMigration = DashboardView("valid")
+        let manualLegacy = ProfileSession("legacy-manual")
+        manualLegacy.document.pendingMigration = migrationReport
+        var savedManualCount = 0
+        manualLegacy.onSave = { savedManualCount += 1 }
+        ProfileStore.onOpen = { _ in manualLegacy }
+        await manualMigration.loadProfile("legacy-manual")
+        precondition(savedManualCount == 1)
+        precondition(manualLegacy.document.pendingMigration == nil)
+        precondition(manualMigration.migratedNotices.count == 1)
+        precondition(manualMigration.migratedNotices[0].0 == "legacy-manual")
+
+        // Switching from Web mode to a legacy profile migrates and reports notice.
+        let webToLocalMigration = DashboardView("legacy-web")
+        webToLocalMigration.connectionMode = .web
+        webToLocalMigration.selectedSession.session = nil
+        let webLegacySession = ProfileSession("legacy-web")
+        webLegacySession.document.pendingMigration = migrationReport
+        var savedWebLegacyCount = 0
+        webLegacySession.onSave = { savedWebLegacyCount += 1 }
+        ProfileStore.onOpen = { _ in webLegacySession }
+        var committedWebLegacy = false
+        let webPrepared = await webToLocalMigration.prepareLocalConnection { committedWebLegacy = true }
+        precondition(webPrepared && committedWebLegacy)
+        precondition(savedWebLegacyCount == 1)
+        precondition(webLegacySession.document.pendingMigration == nil)
+        precondition(webToLocalMigration.migratedNotices.count == 1)
+        precondition(webToLocalMigration.migratedNotices[0].0 == "legacy-web")
+
+        // Superseded open does not emit a migration notice for the cancelled selection.
+        let supersededMigration = DashboardView("initial")
+        let slowLegacy = ProfileSession("slow-legacy")
+        slowLegacy.document.pendingMigration = migrationReport
+        let slowGate = SaveGate()
+        ProfileStore.onOpen = { name in
+            if name == "slow-legacy" {
+                await slowGate.pause()
+                return slowLegacy
+            }
+            return ProfileSession(name)
+        }
+        let firstLoad = Task { await supersededMigration.loadProfile("slow-legacy") }
+        await slowGate.waitUntilPaused()
+        await supersededMigration.loadProfile("winner")
+        slowGate.resume()
+        _ = await firstLoad.value
+        precondition(supersededMigration.lastSelected == "winner")
+        precondition(supersededMigration.migratedNotices.isEmpty)
         ProfileStore.onOpen = nil
 
         print("PASS: profile load/save failure recovery, retry and reselection, cancelled sync ownership, no-op sync during manual selection/rename, stale saves, external selection sync, superseded opens, Web config preservation, close/activate races, manual selection ownership, local mode preparation, dual-core resolution")

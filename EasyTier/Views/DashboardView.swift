@@ -117,6 +117,7 @@ struct DashboardView<Manager: NetworkExtensionManagerProtocol>: View {
     @State var showConflictAlert = false
     @State var conflictConfigName: String?
     @State var conflictDetails: String = ""
+    @State var migrationNotice: ConfigMigrationNotice?
 
     @State var darwinObserver: DarwinNotificationObserver? = nil
     @State var webDarwinObserver: DarwinNotificationObserver? = nil
@@ -705,10 +706,16 @@ struct DashboardView<Manager: NetworkExtensionManagerProtocol>: View {
                         errorMessage = .init(error.localizedDescription)
                     }
                 }
+                .sheet(item: manageSheetMigrationNoticeBinding) { notice in
+                    ConfigMigrationSheet(notice: notice)
+                }
                 .alert(item: $errorMessage) { msg in
                     dashboardLogger.error("received error: \(String(describing: msg))")
                     return Alert(title: Text("common.error"), message: Text(msg.text))
                 }
+        }
+        .sheet(item: rootMigrationNoticeBinding) { notice in
+            ConfigMigrationSheet(notice: notice)
         }
         .alert(item: $errorMessage) { msg in
             dashboardLogger.error("received error: \(String(describing: msg))")
@@ -742,11 +749,15 @@ struct DashboardView<Manager: NetworkExtensionManagerProtocol>: View {
             do {
                 let toml = try String(contentsOf: url, encoding: .utf8)
                 let config = try TOMLDecoder().decode(NetworkConfig.self, from: toml)
+                let migration = (try? TOMLDecoder().decode(LegacyConfigMigrationProbe.self, from: toml))?.report
                 let rawName = url.deletingPathExtension().lastPathComponent
                 guard let configName = availableConfigName(rawName) else { return }
                 let profile = NetworkProfile(from: config)
                 try ProfileStore.save(profile, named: configName)
                 await loadProfile(configName)
+                if let migration, !migration.isEmpty {
+                    handleConfigMigration(configName: configName, report: migration)
+                }
             } catch {
                 dashboardLogger.error("import failed: \(error)")
                 errorMessage = .init(error.localizedDescription)
@@ -914,6 +925,26 @@ struct DashboardView<Manager: NetworkExtensionManagerProtocol>: View {
             self.conflictConfigName = nil
             self.conflictDetails = ""
         }
+    }
+
+    private var rootMigrationNoticeBinding: Binding<ConfigMigrationNotice?> {
+        Binding(
+            get: { showManageSheet ? nil : migrationNotice },
+            set: { if $0 == nil { migrationNotice = nil } }
+        )
+    }
+
+    private var manageSheetMigrationNoticeBinding: Binding<ConfigMigrationNotice?> {
+        Binding(
+            get: { showManageSheet ? migrationNotice : nil },
+            set: { if $0 == nil { migrationNotice = nil } }
+        )
+    }
+
+    @MainActor
+    func handleConfigMigration(configName: String, report: ConfigMigrationReport) {
+        guard !report.isEmpty else { return }
+        migrationNotice = ConfigMigrationNotice(profileName: configName, report: report)
     }
 
     @MainActor

@@ -67,13 +67,36 @@ extension DashboardView {
                 await candidate?.close()
                 return false
             }
+            let pendingMigration = (candidate?.document.pendingMigration).flatMap { $0.isEmpty ? nil : $0 }
+            let needsSaveForMigration = pendingMigration != nil
             var options: EasyTierOptions?
-            if updateConnection, let candidate {
-                try candidate.document.profile.prepareForUse()
-                if !candidate.document.profile.isCredentialIncomplete {
-                    options = try NetworkExtensionManager.generateOptions(&candidate.document.profile)
+            var didMigrate = false
+            var startupMigrationError: Error?
+            if let candidate {
+                if updateConnection {
+                    try candidate.document.profile.prepareForUse()
+                    if !candidate.document.profile.isCredentialIncomplete {
+                        options = try NetworkExtensionManager.generateOptions(&candidate.document.profile)
+                    }
+                    try await candidate.save()
+                    if needsSaveForMigration {
+                        candidate.document.pendingMigration = nil
+                        didMigrate = true
+                    }
+                } else if needsSaveForMigration {
+                    do {
+                        try candidate.document.profile.prepareForUse()
+                        if connectionMode == .local && !candidate.document.profile.isCredentialIncomplete {
+                            options = try NetworkExtensionManager.generateOptions(&candidate.document.profile)
+                        }
+                        try await candidate.save()
+                        candidate.document.pendingMigration = nil
+                        didMigrate = true
+                    } catch {
+                        options = nil
+                        startupMigrationError = error
+                    }
                 }
-                try await candidate.save()
             }
             guard isCurrentSelection() else {
                 await candidate?.close()
@@ -99,6 +122,22 @@ extension DashboardView {
                         clearConnectionOptions()
                     }
                 }
+            } else if didMigrate && connectionMode == .local {
+                if let options {
+                    NetworkExtensionManager.saveOptions(options)
+                } else if candidate?.document.profile.isCredentialIncomplete == true {
+                    clearConnectionOptions()
+                }
+            }
+            if didMigrate, let pendingMigration, let migratedName = candidate?.name {
+                handleConfigMigration(configName: migratedName, report: pendingMigration)
+            } else if let startupMigrationError {
+                if let conflict = startupMigrationError as? ProfileStoreError, case .conflict = conflict {
+                    handleConflict(configName: errorProfileName)
+                } else {
+                    errorMessage = .init(startupMigrationError.localizedDescription)
+                }
+                return false
             }
             return true
         } catch {
@@ -129,6 +168,7 @@ extension DashboardView {
         let mode = connectionMode
         if hasSelectedProfile, let session = selectedSession.session {
             do {
+                let pendingMigration = session.document.pendingMigration.flatMap { $0.isEmpty ? nil : $0 }
                 try session.document.profile.prepareForUse()
                 let options: EasyTierOptions?
                 if session.document.profile.isCredentialIncomplete {
@@ -137,6 +177,7 @@ extension DashboardView {
                     options = try NetworkExtensionManager.generateOptions(&session.document.profile)
                 }
                 try await session.save()
+                session.document.pendingMigration = nil
                 guard !Task.isCancelled, !isTunnelActive, connectionMode == mode,
                       lastSelected == selection, selectedSession.session === session else { return false }
                 currentProfile = session.document.profile
@@ -146,6 +187,9 @@ extension DashboardView {
                     clearConnectionOptions()
                 }
                 onCommit()
+                if let pendingMigration {
+                    handleConfigMigration(configName: session.name, report: pendingMigration)
+                }
                 return true
             } catch {
                 guard !isTunnelActive, connectionMode == mode, lastSelected == selection,
@@ -173,6 +217,7 @@ extension DashboardView {
                 await session.close()
                 return false
             }
+            let pendingMigration = session.document.pendingMigration.flatMap { $0.isEmpty ? nil : $0 }
             try session.document.profile.prepareForUse()
             let options: EasyTierOptions?
             if session.document.profile.isCredentialIncomplete {
@@ -181,6 +226,7 @@ extension DashboardView {
                 options = try NetworkExtensionManager.generateOptions(&session.document.profile)
             }
             try await session.save()
+            session.document.pendingMigration = nil
             guard !Task.isCancelled, !isTunnelActive, connectionMode == mode, lastSelected == selection else {
                 await session.close()
                 return false
@@ -201,6 +247,9 @@ extension DashboardView {
                 clearConnectionOptions()
             }
             onCommit()
+            if let pendingMigration {
+                handleConfigMigration(configName: session.name, report: pendingMigration)
+            }
             return true
         } catch {
             await opened?.close()

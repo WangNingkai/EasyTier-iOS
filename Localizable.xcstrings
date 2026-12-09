@@ -1623,66 +1623,435 @@
         }
       }
     },
-    "core_version" : {
+    "compression.lzo" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Core Version"
+            "value" : "LZO"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "核心版本"
+            "value" : "LZO"
           }
         }
       }
     },
-    "core_version_preview" : {
+    "compression.none" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Preview"
+            "value" : "None"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "预览版"
+            "value" : "不压缩"
           }
         }
       }
     },
-    "core_version_stable" : {
+    "compression.zstd" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stable"
+            "value" : "Zstd"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正式版"
+            "value" : "Zstd"
           }
         }
       }
     },
-    "core_version_switch_failed" : {
+    "config_migration.acl.detail" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Failed to switch core version"
+            "value" : "Converted numeric ACL chain, action, and protocol values to 2.7.1 names."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "切换核心版本失败"
+            "value" : "已将旧版数字格式的 ACL 链类型、动作与协议转换为 2.7.1 名称格式。"
+          }
+        }
+      }
+    },
+    "config_migration.acl.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ACL Rule Enum Format"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ACL 规则枚举格式已更新"
+          }
+        }
+      }
+    },
+    "config_migration.attention_section" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Action Required"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要手动处理"
+          }
+        }
+      }
+    },
+    "config_migration.automatic_section" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updated Automatically"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已自动更新"
+          }
+        }
+      }
+    },
+    "config_migration.compression.detail" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Converted numeric data_compress_algo values to 2.7.1 names."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已将旧版数字格式的 data_compress_algo 转换为 2.7.1 名称格式。"
+          }
+        }
+      }
+    },
+    "config_migration.compression.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compression Algorithm Format"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "压缩算法格式已更新"
+          }
+        }
+      }
+    },
+    "config_migration.done" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Got It"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "知道了"
+          }
+        }
+      }
+    },
+    "config_migration.encryption_alias.detail" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normalized legacy encryption algorithm alias to its 2.7.1 canonical name."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已将旧版加密算法别名规范化为 2.7.1 标准名称。"
+          }
+        }
+      }
+    },
+    "config_migration.encryption_alias.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encryption Algorithm Name"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加密算法名称已规范化"
+          }
+        }
+      }
+    },
+    "config_migration.magic_dns.detail" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moved deprecated flags.tld_dns_zone to [dns].domain."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已将废弃的 flags.tld_dns_zone 迁移至 [dns].domain。"
+          }
+        }
+      }
+    },
+    "config_migration.magic_dns.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magic DNS Domain"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magic DNS 域名已迁移"
+          }
+        }
+      }
+    },
+    "config_migration.profile" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profile"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "配置名称"
+          }
+        }
+      }
+    },
+    "config_migration.source_webhook.detail" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updated legacy source = \"webhook\" to \"web\"."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已将旧版 source = \"webhook\" 更新为 \"web\"。"
+          }
+        }
+      }
+    },
+    "config_migration.source_webhook.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Config Source Field"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "配置来源字段已更新"
+          }
+        }
+      }
+    },
+    "config_migration.summary" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This profile was automatically updated to the EasyTier 2.7.1 configuration format and saved."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "该配置已自动转换为 EasyTier 2.7.1 格式并保存。"
+          }
+        }
+      }
+    },
+    "config_migration.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configuration Migrated"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "配置已自动迁移"
+          }
+        }
+      }
+    },
+    "config_migration.vpn_portal.detail" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Removed legacy client_cidr and generated a WireGuard server key. EasyTier 2.7.1 manages WireGuard clients individually—add your devices in VPN Portal settings and update their client configs."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已移除旧版 client_cidr 并生成 WireGuard 服务端私钥。EasyTier 2.7.1 改为按设备列表管理 WireGuard 客户端，请在“VPN 门户”中重新添加设备并更新客户端配置。"
+          }
+        }
+      }
+    },
+    "config_migration.vpn_portal.detail_preserved_key" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Removed legacy client_cidr and kept your existing WireGuard server key. EasyTier 2.7.1 manages WireGuard clients individually—add your devices in VPN Portal settings and update their client configs."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已移除旧版 client_cidr 并保留现有 WireGuard 服务端私钥。EasyTier 2.7.1 改为按设备列表管理 WireGuard 客户端，请在“VPN 门户”中重新添加设备并更新客户端配置。"
+          }
+        }
+      }
+    },
+    "config_migration.vpn_portal.detail_preserved_key_with_cidr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Removed legacy client_cidr (%@) and kept your existing WireGuard server key. EasyTier 2.7.1 manages WireGuard clients individually—add your devices in VPN Portal settings and update their client configs."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已移除旧版 client_cidr（%@）并保留现有 WireGuard 服务端私钥。EasyTier 2.7.1 改为按设备列表管理 WireGuard 客户端，请在“VPN 门户”中重新添加设备并更新客户端配置。"
+          }
+        }
+      }
+    },
+    "config_migration.vpn_portal.detail_with_cidr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Removed legacy client_cidr (%@) and generated a WireGuard server key. EasyTier 2.7.1 manages WireGuard clients individually—add your devices in VPN Portal settings and update their client configs."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已移除旧版 client_cidr（%@）并生成 WireGuard 服务端私钥。EasyTier 2.7.1 改为按设备列表管理 WireGuard 客户端，请在“VPN 门户”中重新添加设备并更新客户端配置。"
+          }
+        }
+      }
+    },
+    "config_migration.vpn_portal.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VPN Portal Devices Need Reconfiguration"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VPN 门户设备需要重新配置"
+          }
+        }
+      }
+    },
+    "config_migration.vpn_portal_obsolete.detail" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Removed obsolete client_cidr from VPN Portal config."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已从 VPN 门户配置中移除废弃的 client_cidr 字段。"
+          }
+        }
+      }
+    },
+    "config_migration.vpn_portal_obsolete.detail_with_cidr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Removed obsolete client_cidr (%@) from VPN Portal config."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已从 VPN 门户配置中移除废弃的 client_cidr（%@）字段。"
+          }
+        }
+      }
+    },
+    "config_migration.vpn_portal_obsolete.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obsolete VPN Portal Field Removed"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已移除废弃的 VPN 门户字段"
           }
         }
       }
@@ -1786,6 +2155,70 @@
     "Copyright (C) 2026  Chenx Dust and Yin Mo\n\nThis program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.\n\nThis program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.\n\nYou should have received a copy of the GNU General Public License along with this program. If not, see <http://www.gnu.org/licenses/>." : {
       "shouldTranslate" : false
     },
+    "core_version" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Core Version"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "核心版本"
+          }
+        }
+      }
+    },
+    "core_version_preview" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "预览版"
+          }
+        }
+      }
+    },
+    "core_version_stable" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stable"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正式版"
+          }
+        }
+      }
+    },
+    "core_version_switch_failed" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed to switch core version"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切换核心版本失败"
+          }
+        }
+      }
+    },
     "cost" : {
       "localizations" : {
         "en" : {
@@ -1814,6 +2247,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "代价（延迟优先）"
+          }
+        }
+      }
+    },
+    "credential_mode_hint" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Join with an admin-issued credential: connections are encrypted automatically and expire on their own. If you did not receive one, use the network secret instead."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用临时凭证加入网络：连接自动加密，到期自动失效。如果你没有收到凭证，请改用网络密码。"
+          }
+        }
+      }
+    },
+    "credential_secret" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temporary Credential"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "临时凭证"
+          }
+        }
+      }
+    },
+    "credential_secret_hint" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste the credential issued by your network admin"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "粘贴管理员签发的临时凭证"
+          }
+        }
+      }
+    },
+    "data_compress_algo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data Compression"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "数据压缩算法"
           }
         }
       }
@@ -1910,6 +2407,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "DHCP"
+          }
+        }
+      }
+    },
+    "dhcp_cidr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DHCP Subnet CIDR"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DHCP 网段 CIDR"
+          }
+        }
+      }
+    },
+    "dhcpv6" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DHCPv6"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DHCPv6"
+          }
+        }
+      }
+    },
+    "dhcpv6_cidr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DHCPv6 Subnet CIDR"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DHCPv6 网段 CIDR"
           }
         }
       }
@@ -2090,6 +2635,38 @@
         }
       }
     },
+    "disable_relay_data" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disable Data Relay"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不转发数据"
+          }
+        }
+      }
+    },
+    "disable_relay_data_help" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do not relay data packets for other peers, so this node carries no traffic it did not originate."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不转发其他节点的数据包，本节点不承载自身以外的流量。"
+          }
+        }
+      }
+    },
     "disable_sym_hole_punching" : {
       "localizations" : {
         "en" : {
@@ -2118,6 +2695,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "禁用对称 NAT 的打洞（生日攻击），将对称 NAT 视为锥形 NAT 处理。"
+          }
+        }
+      }
+    },
+    "disable_tcp_hole_punching" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disable TCP Hole Punching"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "禁用 TCP 打洞"
+          }
+        }
+      }
+    },
+    "disable_tcp_hole_punching_help" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disable TCP hole punching"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "禁用 TCP 打洞功能"
           }
         }
       }
@@ -2250,6 +2859,246 @@
         }
       }
     },
+    "dns.add_record" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Record"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加记录"
+          }
+        }
+      }
+    },
+    "dns.add_zone" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Static Zone"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加静态域名区域"
+          }
+        }
+      }
+    },
+    "dns.edit_record" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Record"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "编辑记录"
+          }
+        }
+      }
+    },
+    "dns.record_name" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名称"
+          }
+        }
+      }
+    },
+    "dns.record_name_placeholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. www or @"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "例如：www 或 @"
+          }
+        }
+      }
+    },
+    "dns.record_ttl" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TTL (seconds)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TTL（秒）"
+          }
+        }
+      }
+    },
+    "dns.record_type" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "类型"
+          }
+        }
+      }
+    },
+    "dns.record_value" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Value"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "记录值"
+          }
+        }
+      }
+    },
+    "dns.record_value_placeholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. 192.0.2.1"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "例如：192.0.2.1"
+          }
+        }
+      }
+    },
+    "dns.records" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Records"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "记录"
+          }
+        }
+      }
+    },
+    "dns.static_zones" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Static DNS Zones"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "静态 DNS 区域"
+          }
+        }
+      }
+    },
+    "dns.static_zones_help" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configure authoritative local DNS zones and static resource records published within the virtual network."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "配置在虚拟网络中发布的本地静态 DNS 区域与解析记录。"
+          }
+        }
+      }
+    },
+    "dns.zone_origin" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zone Origin"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "区域域名"
+          }
+        }
+      }
+    },
+    "dns.zone_origin_placeholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. example.test."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "例如：example.test."
+          }
+        }
+      }
+    },
+    "dns.zone_ttl" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Default TTL (seconds)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "默认 TTL（秒）"
+          }
+        }
+      }
+    },
     "download" : {
       "localizations" : {
         "en" : {
@@ -2324,6 +3173,7 @@
       }
     },
     "enable_data_compression" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2340,6 +3190,7 @@
       }
     },
     "enable_data_compression_help" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2483,6 +3334,118 @@
         }
       }
     },
+    "enable_udp_fec" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enable UDP FEC"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "启用 UDP FEC"
+          }
+        }
+      }
+    },
+    "enable_udp_fec_help" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enable bounded sliding-window forward error correction for native UDP peer connections."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "为原生 UDP 节点连接启用滑动窗口前向纠错（FEC）丢包恢复。"
+          }
+        }
+      }
+    },
+    "enable_udp_fec_kcp" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enable UDP FEC (KCP)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "启用 KCP UDP FEC"
+          }
+        }
+      }
+    },
+    "enable_udp_fec_kcp_help" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enable UDP FEC recovery for KCP proxy traffic."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "为 KCP 代理流量启用 UDP FEC 丢包恢复。"
+          }
+        }
+      }
+    },
+    "enable_udp_fec_quic" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enable UDP FEC (QUIC)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "启用 QUIC UDP FEC"
+          }
+        }
+      }
+    },
+    "enable_udp_fec_quic_help" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enable UDP FEC recovery for QUIC proxy traffic."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "为 QUIC 代理流量启用 UDP FEC 丢包恢复。"
+          }
+        }
+      }
+    },
+    "encryption_algorithm" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encryption Algorithm"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加密算法"
+          }
+        }
+      }
+    },
     "enforce_routes" : {
       "localizations" : {
         "en" : {
@@ -2511,6 +3474,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "事件日志"
+          }
+        }
+      }
+    },
+    "example.dhcp_cidr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "192.168.100.0/24"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "192.168.100.0/24"
+          }
+        }
+      }
+    },
+    "example.dhcpv6_cidr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fd12::/64"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fd12::/64"
           }
         }
       }
@@ -2628,6 +3623,7 @@
       }
     },
     "example.vpn_portal_listen_port" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4767,6 +5763,38 @@
         }
       }
     },
+    "prefer_peer_relay" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prefer Peer Relay"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "优先凭证节点转发"
+          }
+        }
+      }
+    },
+    "prefer_peer_relay_help" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prefer a credential peer that already relays to a destination over advertising another direct edge to the same destination."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "优先通过已经转发到目标节点的凭证节点转发，而不是为同一目标再通告一条直连路径。"
+          }
+        }
+      }
+    },
     "profile_storage_conflict_keep" : {
       "localizations" : {
         "en" : {
@@ -5378,6 +6406,22 @@
         }
       }
     },
+    "secure_mode_error.missing_credential_secret" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the temporary credential issued by your network administrator."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请输入管理员签发的临时凭证。"
+          }
+        }
+      }
+    },
     "secure_mode_error.public_key_mismatch" : {
       "localizations" : {
         "en" : {
@@ -5422,6 +6466,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "私钥留空时，将自动生成密钥对并保存到此配置。公钥会自动从私钥派生且不可编辑，可选中复制。"
+          }
+        }
+      }
+    },
+    "secure_mode_hint" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noise-encrypted handshake between nodes; peers must support secure mode"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "节点间使用 Noise 加密握手与身份认证；对端节点需支持安全模式"
           }
         }
       }
@@ -5876,6 +6936,22 @@
     "URL" : {
 
     },
+    "use_credential" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I have a temporary credential from my admin"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我有管理员签发的临时凭证"
+          }
+        }
+      }
+    },
     "use_device_name" : {
       "localizations" : {
         "en" : {
@@ -5904,6 +6980,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "延迟优先模式"
+          }
+        }
+      }
+    },
+    "use_network_secret" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use the network secret instead"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "改用网络密码"
           }
         }
       }
@@ -5972,6 +7064,22 @@
         }
       }
     },
+    "virtual_ipv6" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Virtual IPv6"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "虚拟 IPv6"
+          }
+        }
+      }
+    },
     "vpn_connect" : {
       "localizations" : {
         "en" : {
@@ -6036,7 +7144,88 @@
         }
       }
     },
+    "vpn_portal_add_client" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Device"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加设备"
+          }
+        }
+      }
+    },
+    "vpn_portal_advanced" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Advanced Settings"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "高级设置"
+          }
+        }
+      }
+    },
+    "vpn_portal_client_groups" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ACL Groups"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ACL 组"
+          }
+        }
+      }
+    },
+    "vpn_portal_client_name" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device Name"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设备名称"
+          }
+        }
+      }
+    },
+    "vpn_portal_client_name_placeholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. alice-phone"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "例如：alice-phone"
+          }
+        }
+      }
+    },
     "vpn_portal_client_network" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -6048,6 +7237,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "客户端子网"
+          }
+        }
+      }
+    },
+    "vpn_portal_client_virtual_ip" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Virtual Network CIDR"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "虚拟网 CIDR"
+          }
+        }
+      }
+    },
+    "vpn_portal_clients" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WireGuard Devices"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WireGuard 设备"
           }
         }
       }
@@ -6068,7 +7290,136 @@
         }
       }
     },
+    "vpn_portal_duplicate_client" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A WireGuard device with this name already exists."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已存在同名的 WireGuard 设备。"
+          }
+        }
+      }
+    },
+    "vpn_portal_duplicate_virtual_ip" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This virtual IP is already assigned to another client."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "该虚拟 IP 已被其他客户端使用。"
+          }
+        }
+      }
+    },
+    "vpn_portal_edit_client" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Device"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "编辑设备"
+          }
+        }
+      }
+    },
+    "vpn_portal_enable" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enable WireGuard"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "启用 WireGuard"
+          }
+        }
+      }
+    },
+    "vpn_portal_error.invalid_private_key" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The WireGuard private key must be a valid Base64-encoded 32-byte X25519 key."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WireGuard 私钥必须是有效的 Base64 编码 32 字节 X25519 密钥。"
+          }
+        }
+      }
+    },
+    "vpn_portal_host_ip_conflict" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Virtual IP cannot match this node's virtual IPv4."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "虚拟 IP 不能与本节点的虚拟 IPv4 相同。"
+          }
+        }
+      }
+    },
+    "vpn_portal_invalid_client_name" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Client name must be 1-63 ASCII letters, digits, or hyphens, starting and ending with a letter or digit."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "客户端名称需为 1–63 位 ASCII 字母、数字或连字符，且不能以连字符开头或结尾。"
+          }
+        }
+      }
+    },
+    "vpn_portal_invalid_virtual_ip" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a valid IPv4 CIDR, such as 10.14.14.2/24."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请输入合法的 IPv4 CIDR，例如 10.14.14.2/24。"
+          }
+        }
+      }
+    },
     "vpn_portal_listen_port" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -6080,6 +7431,134 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "监听端口"
+          }
+        }
+      }
+    },
+    "vpn_portal_no_clients" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No devices yet. Add one to allow WireGuard clients to connect."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尚未添加设备。添加后即可允许 WireGuard 客户端连接。"
+          }
+        }
+      }
+    },
+    "vpn_portal_regenerate_key" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regenerate WireGuard Private Key"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新生成 WireGuard 私钥"
+          }
+        }
+      }
+    },
+    "vpn_portal_setup_help" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configure WireGuard clients below. Disabling keeps your keys and devices."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在下方配置 WireGuard 设备。停用会保留密钥和设备。"
+          }
+        }
+      }
+    },
+    "vpn_portal_unusable_virtual_ip" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Virtual IP cannot be the network or broadcast address."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "虚拟 IP 不能为网段地址或广播地址。"
+          }
+        }
+      }
+    },
+    "vpn_portal_wireguard_listen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WireGuard Listen Address"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WireGuard 监听地址"
+          }
+        }
+      }
+    },
+    "vpn_portal_wireguard_listen_placeholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0.0.0.0:22022"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0.0.0.0:22022"
+          }
+        }
+      }
+    },
+    "vpn_portal_wireguard_private_key" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WireGuard Server Private Key"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WireGuard 服务端私钥"
+          }
+        }
+      }
+    },
+    "vpn_portal_wireguard_private_key_placeholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Required Base64 private key"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "必填 Base64 私钥"
           }
         }
       }
@@ -6336,1094 +7815,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "显示和控制 EasyTier 的状态。"
-          }
-        }
-      }
-    },
-    "compression.lzo" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LZO"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LZO"
-          }
-        }
-      }
-    },
-    "compression.none" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "None"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "不压缩"
-          }
-        }
-      }
-    },
-    "compression.zstd" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zstd"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zstd"
-          }
-        }
-      }
-    },
-    "credential_mode_hint" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Join with an admin-issued credential: connections are encrypted automatically and expire on their own. If you did not receive one, use the network secret instead."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用临时凭证加入网络：连接自动加密，到期自动失效。如果你没有收到凭证，请改用网络密码。"
-          }
-        }
-      }
-    },
-    "credential_secret" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Temporary Credential"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "临时凭证"
-          }
-        }
-      }
-    },
-    "credential_secret_hint" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Paste the credential issued by your network admin"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "粘贴管理员签发的临时凭证"
-          }
-        }
-      }
-    },
-    "data_compress_algo" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Data Compression"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "数据压缩算法"
-          }
-        }
-      }
-    },
-    "dhcp_cidr" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DHCP Subnet CIDR"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DHCP 网段 CIDR"
-          }
-        }
-      }
-    },
-    "dhcpv6" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DHCPv6"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DHCPv6"
-          }
-        }
-      }
-    },
-    "dhcpv6_cidr" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DHCPv6 Subnet CIDR"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DHCPv6 网段 CIDR"
-          }
-        }
-      }
-    },
-    "disable_relay_data" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disable Data Relay"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "不转发数据"
-          }
-        }
-      }
-    },
-    "disable_relay_data_help" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Do not relay data packets for other peers, so this node carries no traffic it did not originate."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "不转发其他节点的数据包，本节点不承载自身以外的流量。"
-          }
-        }
-      }
-    },
-    "disable_tcp_hole_punching" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disable TCP Hole Punching"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "禁用 TCP 打洞"
-          }
-        }
-      }
-    },
-    "disable_tcp_hole_punching_help" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disable TCP hole punching"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "禁用 TCP 打洞功能"
-          }
-        }
-      }
-    },
-    "dns.add_record" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add Record"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "添加记录"
-          }
-        }
-      }
-    },
-    "dns.add_zone" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add Static Zone"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "添加静态域名区域"
-          }
-        }
-      }
-    },
-    "dns.edit_record" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Edit Record"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "编辑记录"
-          }
-        }
-      }
-    },
-    "dns.record_name" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Name"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "名称"
-          }
-        }
-      }
-    },
-    "dns.record_name_placeholder" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "e.g. www or @"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "例如：www 或 @"
-          }
-        }
-      }
-    },
-    "dns.record_ttl" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TTL (seconds)"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TTL（秒）"
-          }
-        }
-      }
-    },
-    "dns.record_type" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Type"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "类型"
-          }
-        }
-      }
-    },
-    "dns.record_value" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Value"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "记录值"
-          }
-        }
-      }
-    },
-    "dns.record_value_placeholder" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "e.g. 192.0.2.1"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "例如：192.0.2.1"
-          }
-        }
-      }
-    },
-    "dns.records" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Records"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "记录"
-          }
-        }
-      }
-    },
-    "dns.static_zones" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Static DNS Zones"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "静态 DNS 区域"
-          }
-        }
-      }
-    },
-    "dns.static_zones_help" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Configure authoritative local DNS zones and static resource records published within the virtual network."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "配置在虚拟网络中发布的本地静态 DNS 区域与解析记录。"
-          }
-        }
-      }
-    },
-    "dns.zone_origin" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zone Origin"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "区域域名"
-          }
-        }
-      }
-    },
-    "dns.zone_origin_placeholder" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "e.g. example.test."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "例如：example.test."
-          }
-        }
-      }
-    },
-    "dns.zone_ttl" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Default TTL (seconds)"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "默认 TTL（秒）"
-          }
-        }
-      }
-    },
-    "enable_udp_fec" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enable UDP FEC"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "启用 UDP FEC"
-          }
-        }
-      }
-    },
-    "enable_udp_fec_help" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enable bounded sliding-window forward error correction for native UDP peer connections."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "为原生 UDP 节点连接启用滑动窗口前向纠错（FEC）丢包恢复。"
-          }
-        }
-      }
-    },
-    "enable_udp_fec_kcp" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enable UDP FEC (KCP)"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "启用 KCP UDP FEC"
-          }
-        }
-      }
-    },
-    "enable_udp_fec_kcp_help" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enable UDP FEC recovery for KCP proxy traffic."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "为 KCP 代理流量启用 UDP FEC 丢包恢复。"
-          }
-        }
-      }
-    },
-    "enable_udp_fec_quic" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enable UDP FEC (QUIC)"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "启用 QUIC UDP FEC"
-          }
-        }
-      }
-    },
-    "enable_udp_fec_quic_help" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enable UDP FEC recovery for QUIC proxy traffic."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "为 QUIC 代理流量启用 UDP FEC 丢包恢复。"
-          }
-        }
-      }
-    },
-    "encryption_algorithm" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Encryption Algorithm"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "加密算法"
-          }
-        }
-      }
-    },
-    "example.dhcp_cidr" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "192.168.100.0/24"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "192.168.100.0/24"
-          }
-        }
-      }
-    },
-    "example.dhcpv6_cidr" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "fd12::/64"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "fd12::/64"
-          }
-        }
-      }
-    },
-    "prefer_peer_relay" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prefer Peer Relay"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "优先凭证节点转发"
-          }
-        }
-      }
-    },
-    "prefer_peer_relay_help" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prefer a credential peer that already relays to a destination over advertising another direct edge to the same destination."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "优先通过已经转发到目标节点的凭证节点转发，而不是为同一目标再通告一条直连路径。"
-          }
-        }
-      }
-    },
-    "secure_mode_error.missing_credential_secret" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enter the temporary credential issued by your network administrator."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请输入管理员签发的临时凭证。"
-          }
-        }
-      }
-    },
-    "secure_mode_hint" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Noise-encrypted handshake between nodes; peers must support secure mode"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "节点间使用 Noise 加密握手与身份认证；对端节点需支持安全模式"
-          }
-        }
-      }
-    },
-    "use_credential" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "I have a temporary credential from my admin"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "我有管理员签发的临时凭证"
-          }
-        }
-      }
-    },
-    "use_network_secret" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Use the network secret instead"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "改用网络密码"
-          }
-        }
-      }
-    },
-    "virtual_ipv6" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Virtual IPv6"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "虚拟 IPv6"
-          }
-        }
-      }
-    },
-    "vpn_portal_add_client" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add Device"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "添加设备"
-          }
-        }
-      }
-    },
-    "vpn_portal_advanced" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Advanced Settings"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "高级设置"
-          }
-        }
-      }
-    },
-    "vpn_portal_client_groups" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ACL Groups"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ACL 组"
-          }
-        }
-      }
-    },
-    "vpn_portal_client_name" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Device Name"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "设备名称"
-          }
-        }
-      }
-    },
-    "vpn_portal_client_name_placeholder" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "e.g. alice-phone"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "例如：alice-phone"
-          }
-        }
-      }
-    },
-    "vpn_portal_client_virtual_ip" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Virtual Network CIDR"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "虚拟网 CIDR"
-          }
-        }
-      }
-    },
-    "vpn_portal_clients" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "WireGuard Devices"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "WireGuard 设备"
-          }
-        }
-      }
-    },
-    "vpn_portal_duplicate_client" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A WireGuard device with this name already exists."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已存在同名的 WireGuard 设备。"
-          }
-        }
-      }
-    },
-    "vpn_portal_duplicate_virtual_ip" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This virtual IP is already assigned to another client."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "该虚拟 IP 已被其他客户端使用。"
-          }
-        }
-      }
-    },
-    "vpn_portal_host_ip_conflict" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Virtual IP cannot match this node's virtual IPv4."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "虚拟 IP 不能与本节点的虚拟 IPv4 相同。"
-          }
-        }
-      }
-    },
-    "vpn_portal_invalid_client_name" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Client name must be 1-63 ASCII letters, digits, or hyphens, starting and ending with a letter or digit."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "客户端名称需为 1–63 位 ASCII 字母、数字或连字符，且不能以连字符开头或结尾。"
-          }
-        }
-      }
-    },
-    "vpn_portal_invalid_virtual_ip" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enter a valid IPv4 CIDR, such as 10.14.14.2/24."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请输入合法的 IPv4 CIDR，例如 10.14.14.2/24。"
-          }
-        }
-      }
-    },
-    "vpn_portal_unusable_virtual_ip" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Virtual IP cannot be the network or broadcast address."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "虚拟 IP 不能为网段地址或广播地址。"
-          }
-        }
-      }
-    },
-    "vpn_portal_edit_client" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Edit Device"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "编辑设备"
-          }
-        }
-      }
-    },
-    "vpn_portal_enable" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enable WireGuard"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "启用 WireGuard"
-          }
-        }
-      }
-    },
-    "vpn_portal_error.invalid_private_key" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The WireGuard private key must be a valid Base64-encoded 32-byte X25519 key."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "WireGuard 私钥必须是有效的 Base64 编码 32 字节 X25519 密钥。"
-          }
-        }
-      }
-    },
-    "vpn_portal_no_clients" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No devices yet. Add one to allow WireGuard clients to connect."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "尚未添加设备。添加后即可允许 WireGuard 客户端连接。"
-          }
-        }
-      }
-    },
-    "vpn_portal_regenerate_key" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Regenerate WireGuard Private Key"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重新生成 WireGuard 私钥"
-          }
-        }
-      }
-    },
-    "vpn_portal_setup_help" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Configure WireGuard clients below. Disabling keeps your keys and devices."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在下方配置 WireGuard 设备。停用会保留密钥和设备。"
-          }
-        }
-      }
-    },
-    "vpn_portal_wireguard_listen" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "WireGuard Listen Address"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "WireGuard 监听地址"
-          }
-        }
-      }
-    },
-    "vpn_portal_wireguard_listen_placeholder" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "0.0.0.0:22022"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "0.0.0.0:22022"
-          }
-        }
-      }
-    },
-    "vpn_portal_wireguard_private_key" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "WireGuard Server Private Key"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "WireGuard 服务端私钥"
-          }
-        }
-      }
-    },
-    "vpn_portal_wireguard_private_key_placeholder" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Required Base64 private key"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "必填 Base64 私钥"
           }
         }
       }

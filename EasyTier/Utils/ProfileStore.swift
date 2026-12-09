@@ -215,10 +215,16 @@ struct ProfileDocument: FileDocument {
 
     var profile = NetworkProfile()
     private(set) var lastLoadError: Error?
+    var pendingMigration: ConfigMigrationReport?
 
-    init(profile: NetworkProfile = NetworkProfile(), lastLoadError: Error? = nil) {
+    init(
+        profile: NetworkProfile = NetworkProfile(),
+        lastLoadError: Error? = nil,
+        pendingMigration: ConfigMigrationReport? = nil
+    ) {
         self.profile = profile
         self.lastLoadError = lastLoadError
+        self.pendingMigration = pendingMigration
     }
 
     init(configuration: ReadConfiguration) throws {
@@ -247,7 +253,9 @@ struct ProfileDocument: FileDocument {
         }
         do {
             let config = try TOMLDecoder().decode(NetworkConfig.self, from: text)
-            return Self(profile: NetworkProfile(from: config))
+            let probe = try? TOMLDecoder().decode(LegacyConfigMigrationProbe.self, from: text)
+            let pendingMigration = (probe?.report.isEmpty == false) ? probe?.report : nil
+            return Self(profile: NetworkProfile(from: config), pendingMigration: pendingMigration)
         } catch {
             profileStoreLogger.error("document load decode failed: \(error.localizedDescription)")
             return Self(profile: NetworkProfile(), lastLoadError: error)
