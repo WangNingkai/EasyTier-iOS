@@ -177,6 +177,18 @@ private enum ConfigModelTests {
         try roundTripMode.prepareForUse()
         try roundTripMode.validateForConnection()
 
+        let regeneratedPrivate = NetworkProfile.generateCurve25519PrivateKey()
+        roundTripMode.updateSecureModePrivateKey(regeneratedPrivate)
+        precondition(roundTripMode.secureModeLocalPrivateKey == regeneratedPrivate)
+        precondition(roundTripMode.secureModeLocalPrivateKey != privateBase64)
+        let regeneratedKey = try Curve25519.KeyAgreement.PrivateKey(
+            rawRepresentation: Data(base64Encoded: regeneratedPrivate)!
+        )
+        let expectedRegeneratedPublic = regeneratedKey.publicKey.rawRepresentation.base64EncodedString()
+        precondition(roundTripMode.secureModeLocalPublicKey == expectedRegeneratedPublic)
+        precondition(roundTripMode.secureModeLocalPublicKey != publicBase64)
+        try roundTripMode.validateForConnection()
+
         // Exiting credential mode with no retained private key disables secure mode and clears public key.
         var freshCredential = NetworkProfile()
         freshCredential.enterCredentialMode()

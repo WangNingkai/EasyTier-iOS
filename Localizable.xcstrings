@@ -6422,6 +6422,22 @@
         }
       }
     },
+    "secure_mode_regenerate_key" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regenerate Local Private Key"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新生成本地私钥"
+          }
+        }
+      }
+    },
     "select_network" : {
       "localizations" : {
         "en" : {

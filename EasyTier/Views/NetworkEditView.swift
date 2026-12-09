@@ -326,7 +326,16 @@ struct NetworkEditView: View {
                                 get: { profile.secureModeLocalPrivateKey },
                                 set: { profile.updateSecureModePrivateKey($0) }
                             )
-                        )
+                        ) {
+                            Button {
+                                profile.updateSecureModePrivateKey(NetworkProfile.generateCurve25519PrivateKey())
+                            } label: {
+                                Image(systemName: "arrow.clockwise")
+                            }
+                            .help("secure_mode_regenerate_key")
+                            .accessibilityLabel("secure_mode_regenerate_key")
+                            .buttonStyle(.borderless)
+                        }
                     }
                     VStack(alignment: .leading, spacing: 6) {
                         Text("local_public_key")
