@@ -7,6 +7,7 @@ use std::{
 use easytier::instance_manager::NetworkInstanceManager;
 #[cfg(feature = "core-preview")]
 use easytier::instance::factory::{native_instance_manager, NativeInstanceManager as NetworkInstanceManager};
+#[cfg(feature = "core-preview")]
 use easytier::common::config::TomlConfigLoader;
 use once_cell::sync::Lazy;
 use serde::Serialize;
@@ -104,6 +105,8 @@ impl RunMode {
     }
 }
 
+#[cfg(not(feature = "core-preview"))]
+mod compat;
 mod instance;
 mod logger;
 mod web;
@@ -228,6 +231,9 @@ pub extern "C" fn run_network_instance(
                 return Err("cfg_str is null".to_string());
             }
             let config = unsafe { CStr::from_ptr(cfg_str) }.to_string_lossy();
+            #[cfg(not(feature = "core-preview"))]
+            let config = compat::load_v264_compat_config(&config)?;
+            #[cfg(feature = "core-preview")]
             let config =
                 TomlConfigLoader::new_from_str(&config).map_err(|error| error.to_string())?;
             let mut mode = MODE.lock().map_err(|error| error.to_string())?;
@@ -493,6 +499,8 @@ pub extern "C" fn get_running_info(json: *mut *const c_char, err_msg: *mut *cons
 mod tests {
     use super::*;
 
+    static FFI_TEST_LOCK: Lazy<Mutex<()>> = Lazy::new(|| Mutex::new(()));
+
     #[test]
     fn accepts_full_url_and_short_token() {
         assert_eq!(
@@ -531,6 +539,7 @@ mod tests {
 
     #[test]
     fn local_ffi_uses_generation_checked_shared_lifecycle_across_restarts() {
+        let _guard = FFI_TEST_LOCK.lock().unwrap();
         use std::sync::atomic::{AtomicU64, Ordering};
         use std::time::{Duration, Instant};
         static READY: AtomicU64 = AtomicU64::new(0);
@@ -586,6 +595,99 @@ mod tests {
             );
             previous = generation;
         }
+    }
+
+    #[cfg(not(feature = "core-preview"))]
+    #[test]
+    fn v271_toml_runs_through_v264_compat_ffi() {
+        let _guard = FFI_TEST_LOCK.lock().unwrap();
+        use std::sync::atomic::{AtomicU64, Ordering};
+        use std::time::{Duration, Instant};
+
+        static READY: AtomicU64 = AtomicU64::new(0);
+        extern "C" fn on_event(json: *const c_char) {
+            let event: serde_json::Value =
+                serde_json::from_str(unsafe { CStr::from_ptr(json) }.to_str().unwrap()).unwrap();
+            if event["event"] == "run" {
+                READY.store(event["generation"].as_u64().unwrap(), Ordering::Release);
+            }
+        }
+
+        let config = CString::new(
+            r#"
+instance_name = "compat-ffi"
+dhcp = "10.42.0.0/24"
+listeners = []
+
+[dns]
+domain = "corp.internal."
+
+[[dns.zone]]
+origin = "example.test."
+
+[vpn_portal_config]
+enabled = false
+wireguard_listen = "0.0.0.0:22022"
+
+[[acl.acl_v1.chains]]
+name = "inbound"
+chain_type = "Inbound"
+enabled = true
+default_action = "Allow"
+
+[[acl.acl_v1.chains.rules]]
+name = "allow-tcp"
+protocol = "TCP"
+action = "Allow"
+enabled = true
+
+[flags]
+no_tun = true
+enable_ipv6 = false
+accept_dns = true
+data_compress_algo = "Lzo"
+encryption_algorithm = "chacha20-poly1305"
+enable_udp_fec = true
+
+[source]
+source = "web"
+"#,
+        )
+        .unwrap();
+
+        let mut error = std::ptr::null();
+        assert_eq!(
+            run_network_instance(config.as_ptr(), Some(on_event), &mut error),
+            0
+        );
+        let deadline = Instant::now() + Duration::from_secs(5);
+        while READY.load(Ordering::Acquire) == 0 {
+            assert!(
+                Instant::now() < deadline,
+                "compat FFI did not emit readiness"
+            );
+            std::thread::sleep(Duration::from_millis(10));
+        }
+        let generation = READY.load(Ordering::Acquire);
+        assert_eq!(
+            complete_instance_setup(generation, true, std::ptr::null()),
+            0
+        );
+
+        let mut json = std::ptr::null();
+        assert_eq!(get_instance_status(&mut json, &mut error), 0);
+        let status: serde_json::Value =
+            serde_json::from_str(unsafe { CStr::from_ptr(json) }.to_str().unwrap()).unwrap();
+        free_string(json);
+
+        assert_eq!(status["status"], "running");
+        assert_eq!(status["generation"], generation);
+        assert_eq!(status["options"]["magicDNS"], true);
+        assert_eq!(
+            status["options"]["magicDNSDomains"],
+            serde_json::json!(["corp.internal"])
+        );
+        assert_eq!(stop_network_instance(), 0);
     }
 
     #[test]

@@ -203,9 +203,9 @@ public struct TunnelInstanceOptions: Codable, Equatable {
         result.mtu = source.mode == .local ? (source.mtu ?? mtu) : mtu
         result.routes = routes
         result.magicDNS = magicDNS
-        result.magicDNSDomains = source.mode == .local
-            ? (source.magicDNSDomains.isEmpty ? magicDNSDomains : source.magicDNSDomains)
-            : magicDNSDomains
+        result.magicDNSDomains = magicDNS
+            ? (!magicDNSDomains.isEmpty ? magicDNSDomains : (source.mode == .local ? source.magicDNSDomains : []))
+            : []
         result.dns = source.mode == .local ? source.dns : dns
         return result
     }

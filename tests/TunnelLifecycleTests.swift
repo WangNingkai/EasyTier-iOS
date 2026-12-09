@@ -387,6 +387,32 @@ extension PacketTunnelProvider {
         let decodedLegacyTunnelOptions = try! JSONDecoder().decode(TunnelInstanceOptions.self, from: legacyTunnelOptionsData)
         precondition(decodedLegacyTunnelOptions.magicDNSDomains.isEmpty)
 
+        var localDNSProfileOptions = EasyTierOptions()
+        localDNSProfileOptions.mode = .local
+        localDNSProfileOptions.magicDNS = true
+        localDNSProfileOptions.magicDNSDomains = ["corp.internal", "example.test"]
+
+        let coreReportedDomains = TunnelInstanceOptions(
+            magicDNS: true,
+            magicDNSDomains: ["corp.internal"]
+        )
+        let appliedCoreDomains = coreReportedDomains.applying(to: localDNSProfileOptions)
+        precondition(appliedCoreDomains.magicDNSDomains == ["corp.internal"])
+
+        let emptyCoreDomains = TunnelInstanceOptions(
+            magicDNS: true,
+            magicDNSDomains: []
+        )
+        let appliedFallbackDomains = emptyCoreDomains.applying(to: localDNSProfileOptions)
+        precondition(appliedFallbackDomains.magicDNSDomains == ["corp.internal", "example.test"])
+
+        let disabledCoreDNS = TunnelInstanceOptions(
+            magicDNS: false,
+            magicDNSDomains: ["corp.internal"]
+        )
+        let appliedDisabledDNS = disabledCoreDNS.applying(to: localDNSProfileOptions)
+        precondition(appliedDisabledDNS.magicDNSDomains.isEmpty)
+
         // RunningInfo with virtual_ipv6 (DHCPv6) overrides static options.ipv6.
         let runningInfoJSON = """
         {
